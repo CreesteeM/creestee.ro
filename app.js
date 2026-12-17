@@ -5,7 +5,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 if (english) {
   document.documentElement.lang = "en";
   document.title =
-    "Cristian Mihailescu — Software Developer & Founder of Promptera Hub";
+    "Cristian Mihailescu — iOS Developer & Founder of Promptera Hub";
   $('meta[name="description"]').content =
     "Cristian Mihailescu’s projects, from Constellation at HACKSTAGE to iOS apps, automation and hybrid car software.";
   $('meta[property="og:description"]').content = $(
@@ -47,6 +47,7 @@ for (const trigger of document.querySelectorAll("[data-dialog]")) {
   const clip = panel.querySelector("video");
   trigger.onclick = () => {
     panel.showModal();
+    panel.scrollTop = 0;
     panel.querySelector("input")?.focus();
     clip?.play().catch(() => {});
   };
@@ -95,15 +96,15 @@ const cmds = {
   about: () =>
     out(
       tr(
-        "Dezvoltator software și fondator Promptera Hub.",
-        "Software developer and founder of Promptera Hub.",
+        "Dezvoltator iOS și fondator Promptera Hub.",
+        "iOS developer and founder of Promptera Hub.",
       ),
     ),
   skills: () =>
     out(
       tr(
-        "software · home assistant · ai · car coding · automatizări · web",
-        "software · home assistant · ai · car coding · automation · web",
+        "iOS · Bluetooth · OBD · Home Assistant · automatizări · web",
+        "iOS · Bluetooth · OBD · Home Assistant · automation · web",
       ),
     ),
   socials: () => socials.forEach(([n, u]) => out(link(n + " ↗", u))),

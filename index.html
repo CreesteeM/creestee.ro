@@ -5,23 +5,26 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>
-      Cristian Mihailescu — Dezvoltator software și fondator Promptera Hub
+      Cristian Mihailescu — Dezvoltator iOS și fondator Promptera Hub
     </title>
     <meta
-      content="Proiectele lui Cristian Mihailescu, fondator Promptera Hub. Constellation la HACKSTAGE, aplicații iOS, automatizări și software pentru mașini hibride."
+      content="Cristian Mihailescu, dezvoltator iOS și fondator Promptera Hub. Aplicații pentru mașini hibride, comunicare prin Bluetooth și automatizări pentru firme."
       name="description"
     />
     <meta content="Cristian Mihailescu — creestee" property="og:title" />
     <meta
-      content="Dezvoltator software și fondator Promptera Hub. Descoperă Constellation, prototipul iOS cu care am participat la HACKSTAGE."
+      content="Dezvoltator iOS și fondator Promptera Hub. Descoperă Hyto și Constellation, de la datele unei mașini hibride la comunicare fără internet."
       property="og:description"
     />
-    <meta content="https://creestee.ro/assets/portrait.jpg" property="og:image" />
+    <meta
+      content="https://creestee.ro/assets/portrait.jpg"
+      property="og:image"
+    />
     <meta content="https://creestee.ro/" property="og:url" />
     <meta content="#101011" name="theme-color" />
     <link href="assets/cm.svg" rel="icon" />
-    <link href="style.css?v=cm3" rel="stylesheet" />
-    <script defer="" src="app.js?v=cm3"></script>
+    <link href="style.css?v=cm4" rel="stylesheet" />
+    <script defer="" src="app.js?v=cm4"></script>
   </head>
   <body>
     <header class="wrap">
@@ -60,17 +63,18 @@
         </div>
         <div class="wrap intro">
           <div class="eyebrow">
-            <span data-en="Software developer">Dezvoltator software</span><i></i
-            ><a href="#despre"
+            <span data-en="iOS developer">Dezvoltator iOS</span><i></i
+            ><a href="#promptera"
               ><span data-en="Founder">Fondator</span> Promptera Hub</a
             >
           </div>
           <h1>Cristian<br />Mihailescu<span>.</span></h1>
           <p
-            data-en="I build software that connects your phone to the world around you, from your car to your friends at a festival."
+            data-en="I build iPhone apps that show how a hybrid car uses energy and help friends find each other without internet access."
           >
-            Construiesc software care leagă telefonul de lumea din jur, de la
-            mașina ta până la prietenii de la un festival.
+            Construiesc aplicații pentru iPhone care îți arată cum circulă
+            energia într-o mașină hibridă sau te ajută să-ți găsești prietenii
+            fără internet.
           </p>
           <div class="actions">
             <a class="pill gold" href="#proiecte"
@@ -119,20 +123,23 @@
           <div class="copy">
             <div class="eyebrow">HACKSTAGE   /   Live &amp; Festivals</div>
             <h3>Constellation</h3>
+            <div class="phase">
+              <span data-en="iOS prototype · Bluetooth"
+                >Prototip iOS · Bluetooth</span
+              >
+            </div>
             <p
-              data-en="How do you find your friends at a festival when the network goes down? I took part in HACKSTAGE with an iOS prototype that sends messages and locations between nearby phones over Bluetooth."
+              data-en="How do you find your friends at a festival when the network goes down? I took part in HACKSTAGE with an app that shares messages and locations between nearby phones without internet access."
             >
-              La un festival, cum îți găsești prietenii când cade rețeaua? Am
-              participat la HACKSTAGE cu un prototip iOS care folosește
-              Bluetooth pentru a trimite mesaje și locații între telefoanele din
-              apropiere.
+              Cum îți găsești prietenii la festival când cade rețeaua? Am
+              participat la HACKSTAGE cu o aplicație care trimite mesaje și
+              locații între telefoanele din apropiere, fără internet.
             </p>
             <p
-              data-en="Each star on the map is a friend. On a compatible iPhone, tap a star to see which way to walk and how far you have to go."
+              data-en="Each friend is a star on the map. On compatible iPhones, tap a star to see which way to walk and how far to go."
             >
-              Pe hartă, fiecare prieten e o stea. Pe un iPhone compatibil,
-              atingi steaua ca să vezi în ce direcție să mergi și câți metri mai
-              ai până la prietenul tău.
+              Pe hartă, fiecare prieten e o stea. Pe iPhone-uri compatibile,
+              atingi steaua ca să vezi direcția și distanța până la el.
             </p>
             <div class="actions">
               <button class="pill" data-dialog="demo">
@@ -143,7 +150,7 @@
                   width="12"
                 >
                   <path d="M1 1L11 7 1 13Z" fill="currentColor"></path></svg
-                ><span data-en="Watch demo">Vezi demo</span>
+                ><span data-en="Simulator demo">Demo iOS</span>
               </button>
               <a
                 class="inline"
@@ -151,6 +158,16 @@
                 >GitHub <span>↗</span></a
               >
             </div>
+            <button
+              type="button"
+              class="notes"
+              data-dialog="test-ble"
+              aria-haspopup="dialog"
+            >
+              <span data-en="How I tested two iPhones"
+                >Ce am testat pe două iPhone-uri</span
+              ><span aria-hidden="true">＋</span>
+            </button>
           </div>
           <div class="phones">
             <img
@@ -175,7 +192,7 @@
           </div>
         </article>
         <div class="pair">
-          <article>
+          <article id="hyto">
             <div class="screen">
               <img
                 alt="Telemetrie Hyto"
@@ -280,13 +297,26 @@
             <h3>
               <a href="https://hyto.cristi.app">Hyto <span>↗</span></a>
             </h3>
+            <div class="phase">
+              <span data-en="iOS · In development">iOS · În dezvoltare</span>
+            </div>
             <p
-              data-en="Hyto shows how energy flows through Toyota and Lexus hybrids. I can check the battery over OBD and read fault codes in plain Romanian."
+              data-en="How much energy do I recover when slowing down? I built Hyto to track hybrid system data on my iPhone through an OBD adapter. It also explains fault codes in Romanian."
             >
-              Urmăresc pe iPhone cum circulă energia în mașinile hibride Toyota
-              și Lexus. Prin conexiunea OBD pot testa bateria și citi
-              explicațiile codurilor de eroare în română.
+              Câtă energie recuperez când încetinesc? Am construit Hyto ca să
+              urmăresc pe iPhone datele sistemului hibrid printr-un adaptor OBD.
+              Aplicația explică în română și codurile de eroare.
             </p>
+            <button
+              type="button"
+              class="notes"
+              data-dialog="test-hyto"
+              aria-haspopup="dialog"
+            >
+              <span data-en="How I check the readings"
+                >Cum verific datele mașinii</span
+              ><span aria-hidden="true">＋</span>
+            </button>
           </article>
           <article>
             <div class="screen">
@@ -355,13 +385,28 @@
               </button>
             </div>
             <h3>C-HR Key</h3>
+            <div class="phase">
+              <span data-en="Personal project · Bluetooth"
+                >Proiect personal · Bluetooth</span
+              >
+            </div>
             <p
-              data-en="I turned my phone into a car key. The app unlocks my car over Bluetooth as I approach and shows the voltage of its 12 V battery."
+              data-en="I tested locking and unlocking my own Toyota C-HR from an iPhone over Bluetooth. I added a widget and a readout for the 12 V battery voltage."
             >
-              Mi-am transformat telefonul în cheia mașinii. Aplicația descuie
-              mașina prin Bluetooth când mă apropii și îmi arată tensiunea
-              bateriei de 12 V.
+              Am testat pe propria Toyota C-HR cum pot încuia și descuia mașina
+              de pe iPhone prin Bluetooth. Am adăugat un widget și un indicator
+              pentru tensiunea bateriei de 12 V.
             </p>
+            <button
+              type="button"
+              class="notes"
+              data-dialog="test-key"
+              aria-haspopup="dialog"
+            >
+              <span data-en="What worked on my C-HR"
+                >Ce a funcționat pe C-HR</span
+              ><span aria-hidden="true">＋</span>
+            </button>
           </article>
         </div>
         <article class="house">
@@ -415,19 +460,20 @@
           </div>
           <h3>Smart Home</h3>
           <p
-            data-en="I control my lights, climate and door locks locally with Home Assistant."
+            data-en="I used Home Assistant to control lights, climate and door locks locally. Try a simulation of the lighting here."
           >
-            Controlez local luminile, climatizarea și încuietorile din casă prin
-            Home Assistant.
+            Am folosit Home Assistant ca să controlez local luminile,
+            climatizarea și încuietorile. Poți încerca aici o simulare a
+            iluminatului.
           </p>
         </article>
         <article class="row">
           <h3>MASIV</h3>
           <p
-            data-en="A website for a solid wood table maker with a real-time 3D configurator."
+            data-en="I worked on a 3D configurator for solid wood tables, from choosing the tabletop shape to previewing the design on a phone."
           >
-            Site pentru un producător de mese din lemn masiv, cu un configurator
-            3D în timp real.
+            Am lucrat la un configurator 3D de mese din lemn masiv, de la
+            alegerea formei blatului până la previzualizarea pe telefon.
           </p>
           <small>React · Three.js</small>
         </article>
@@ -435,33 +481,79 @@
           <h3>
             <a href="https://playkid.ro">PlayKid <span>↗</span></a>
           </h3>
-          <p data-en="An online store for wooden playgrounds made in Romania.">
-            Magazin online pentru locuri de joacă din lemn fabricate în România.
+          <p
+            data-en="I built an online store for wooden playgrounds and integrated a form for custom quotes."
+          >
+            Am construit un magazin pentru locuri de joacă din lemn și am
+            integrat un formular pentru cereri de ofertă personalizată.
           </p>
           <small data-en="E-commerce">Comerț online</small>
         </article>
       </section>
-      <section class="wrap" id="despre">
+      <section id="despre" class="wrap">
         <div>
-          <div class="eyebrow" data-en="02 / About me">02 / Despre mine</div>
+          <div class="eyebrow">
+            02 / <span data-en="About me">Despre mine</span>
+          </div>
           <h2>
-            <span data-en="Founder">Fondator</span><br />Promptera Hub<span
-              >.</span
-            >
+            <span data-en="Beyond the code">Dincolo de cod</span><span>.</span>
           </h2>
+          <div class="specialty">
+            iOS &nbsp; / &nbsp; Bluetooth &nbsp; / &nbsp; OBD
+          </div>
+        </div>
+        <div>
+          <p
+            data-en="I started Hyto because I wanted to understand what happens between the pedal and the battery. The dashboard told me the car was recovering energy. I wanted to know how much."
+          >
+            M-am apucat de Hyto pentru că voiam să înțeleg ce se întâmplă între
+            pedală și baterie. Pe bord vedeam că mașina recuperează energie.
+            Voiam să știu și câtă.
+          </p>
+          <p
+            data-en="I like finding the answer on the device itself. Sometimes I compare two readings from the car. Other times I put two phones side by side and watch what each person sees."
+          >
+            Îmi place să caut răspunsul pe dispozitivul real. Uneori compar două
+            valori din mașină. Alteori pun două telefoane unul lângă altul și
+            urmăresc ce vede fiecare om pe ecran.
+          </p>
+          <p
+            data-en="I use AI to explore solutions, write code and prepare tests. For Constellation, I documented contributions by module, from the map to the demo video."
+          >
+            Folosesc AI pentru a explora soluții, a scrie cod și a pregăti
+            teste. La Constellation am documentat contribuțiile pe module, de la
+            hartă la demonstrația video.
+          </p>
+          <a
+            class="detailLink"
+            href="https://github.com/CreesteeM/Constellation/blob/main/AI_USAGE.md"
+            ><span data-en="How I used AI">Cum am folosit AI</span> ↗</a
+          >
+        </div>
+      </section>
+      <section class="wrap venture" id="promptera">
+        <div>
+          <div class="eyebrow">
+            03 / <span data-en="Founder">Fondator</span>
+          </div>
+          <h2>Promptera Hub<span>.</span></h2>
           <p
             data-en="I founded Promptera Hub to simplify everyday work for businesses. We build applications, automate processes and manage IT infrastructure."
           >
-            Am fondat Promptera Hub pentru a ajuta companiile să simplifice
-            munca de zi cu zi. Dezvoltăm aplicații, automatizăm procese și
-            administrăm infrastructura IT.
+            Am fondat Promptera Hub ca să ajut firmele să simplifice munca de zi
+            cu zi. Dezvoltăm aplicații, automatizăm procese și administrăm
+            infrastructura IT.
           </p>
           <p
-            data-en="In my spare time I write code for the devices I use every day, from my home sensors to my car."
+            data-en="For example, why type in the same order twice? The Dialog preview shows how an order becomes an invoice using sample data."
           >
-            În timpul liber, scriu cod pentru dispozitivele pe care le folosesc
-            zilnic, de la senzorii din casă până la mașina pe care o conduc.
+            De exemplu, de ce să introduci de două ori datele unei comenzi? În
+            demonstrația Dialog poți vedea cum devine comanda o factură,
+            folosind date fictive.
           </p>
+          <a class="detailLink" href="https://preview.promptera.ro/"
+            ><span data-en="Try Dialog in Romanian">Încearcă Dialog</span> ↗</a
+          >
         </div>
         <div class="logo">
           <img
@@ -472,9 +564,7 @@
         </div>
       </section>
       <section class="wrap journey">
-        <h2>
-          <span data-en="Beyond the code">Dincolo de cod</span><span>.</span>
-        </h2>
+        <h2><span data-en="Milestones">Parcurs</span><span>.</span></h2>
         <ol>
           <li>
             <small>06 / 2026</small>
@@ -487,14 +577,10 @@
             </p>
           </li>
           <li>
-            <small>11 / 2026</small>
-            <h3>Hyto &amp; C-HR Key</h3>
-            <p>
-              <span
-                data-en="I added two personal iPhone projects to my portfolio, one for car diagnostics and one for keyless entry."
-                >Am adăugat în portofoliu două proiecte personale pentru iPhone,
-                unul pentru diagnoză și unul pentru accesul în mașină.</span
-              >
+            <small>10 / 2026</small>
+            <h3>Hyto</h3>
+            <p data-en="I submitted the first iOS version to Apple for review.">
+              Am trimis prima versiune iOS la Apple pentru evaluare.
             </p>
           </li>
           <li>
@@ -511,13 +597,15 @@
           <li id="acum">
             <small><span data-en="In progress">În lucru</span></small>
             <h3>Promptera Hub</h3>
-            <p>
-              <span
-                data-en="I founded Promptera Hub. I’m now working on apps and automation for businesses."
-                >Am fondat Promptera Hub. Acum lucrez la aplicații și
-                automatizări pentru companii.</span
-              >
+            <p
+              data-en="I’m working on Dialog, a series of interactive examples showing how businesses can automate repetitive tasks."
+            >
+              Lucrez la Dialog, o serie de demonstrații interactive care arată
+              cum se pot automatiza sarcinile repetitive dintr-o firmă.
             </p>
+            <a class="detailLink" href="#promptera"
+              ><span data-en="See the example">Vezi exemplul</span> ↑</a
+            >
           </li>
         </ol>
       </section>
@@ -623,6 +711,121 @@
             id="tin"
             spellcheck="false"
         /></label>
+      </div>
+    </dialog>
+    <dialog class="study" id="test-ble" aria-labelledby="test-ble-heading">
+      <div>
+        <button aria-label="Închide" data-label="Close">×</button>
+        <div>
+          <div class="eyebrow">Constellation</div>
+          <h2 id="test-ble-heading">
+            <span data-en="Two phones, one arrow"
+              >Două telefoane, o singură săgeată</span
+            >
+          </h2>
+          <p
+            data-en="In one test, the arrow appeared only on the phone of the friend I was looking for. My phone gave me no direction. I compared the screens and checked when guidance started on each device."
+          >
+            La un test, săgeata apărea doar pe telefonul prietenului pe care îl
+            căutam. Pe al meu nu vedeam încotro să merg. Am comparat ecranele și
+            am urmărit când pornea ghidarea pe fiecare telefon.
+          </p>
+          <p
+            data-en="Messages use Bluetooth. For the last few metres, Nearby Interaction can show direction on compatible iPhones. Results depend on permissions, distance and device orientation."
+          >
+            Mesajele folosesc Bluetooth. Pentru ultimii metri, Nearby
+            Interaction poate indica direcția pe iPhone-uri compatibile.
+            Rezultatul depinde de permisiuni, distanță și poziția telefoanelor.
+          </p>
+          <div class="caption">
+            <span
+              data-en="Screenshot and video from the simulator using sample data."
+              >Captură și video din simulator, cu date fictive.</span
+            >
+          </div>
+        </div>
+        <img
+          loading="lazy"
+          src="assets/finder-demo.webp"
+          alt="Ghidare spre un prieten"
+          data-alt="Directions to a friend"
+        />
+      </div>
+    </dialog>
+    <dialog class="study" id="test-hyto" aria-labelledby="test-hyto-heading">
+      <div>
+        <button aria-label="Închide" data-label="Close">×</button>
+        <div>
+          <div class="eyebrow">Hyto</div>
+          <h2 id="test-hyto-heading">
+            <span data-en="What happens when I brake?"
+              >Ce se întâmplă când frânez?</span
+            >
+          </h2>
+          <p
+            data-en="During testing, the electric power display didn’t always track what I saw for MG2, the traction motor. The difference was particularly noticeable when slowing down."
+          >
+            În timpul testelor am observat că indicatorul de putere electrică nu
+            urmărea mereu ce vedeam la MG2, motorul electric de tracțiune.
+            Diferența se observa mai ales la încetinire.
+          </p>
+          <p
+            data-en="The hybrid system screen brings together motor power and braking data. I use it to check when the car recovers energy and when it applies the hydraulic brakes."
+          >
+            În ecranul „Sistem hibrid” pot urmări împreună puterea motoarelor și
+            datele despre frânare. Așa verific când mașina recuperează energie
+            și când intervine frâna hidraulică.
+          </p>
+          <div class="caption">
+            <span
+              data-en="Screenshot from Hyto’s demo mode using simulated data."
+              >Captură din modul demo Hyto, cu date simulate.</span
+            >
+          </div>
+        </div>
+        <img
+          loading="lazy"
+          src="assets/hyto-system.webp"
+          alt="Datele motoarelor electrice și frânarea"
+          data-alt="Electric motor readings and braking"
+        />
+      </div>
+    </dialog>
+    <dialog class="study" id="test-key" aria-labelledby="test-key-heading">
+      <div>
+        <button aria-label="Închide" data-label="Close">×</button>
+        <div>
+          <div class="eyebrow">C-HR Key</div>
+          <h2 id="test-key-heading">
+            <span data-en="One command at a time">O comandă, un răspuns</span>
+          </h2>
+          <p
+            data-en="I tried the controls on my own car and checked what happened at the doors and boot. Locking and unlocking worked. For other commands, the app received no response from the car."
+          >
+            Am încercat comenzile pe propria mașină și am verificat ce se
+            întâmpla la uși și la portbagaj. Încuierea și descuierea au
+            funcționat. La alte comenzi, aplicația nu a primit răspuns de la
+            mașină.
+          </p>
+          <p
+            data-en="That’s why I check the phone’s request and the car’s behaviour separately. The key animation on this site simulates only the visual interaction."
+          >
+            De aceea verific separat ce trimite telefonul și ce face mașina.
+            Animația cheii de pe site reproduce doar interacțiunea vizuală.
+          </p>
+          <div class="caption">
+            <span data-en="Personal app screenshot. Results apply to my setup."
+              >Captură din aplicația personală. Rezultatele se referă la
+              configurația mea.</span
+            >
+          </div>
+        </div>
+        <img
+          loading="lazy"
+          src="assets/chr-key.jpg"
+          alt="Comenzile pentru Toyota C-HR"
+          data-alt="Toyota C-HR controls"
+        />
       </div>
     </dialog>
   </body>
