@@ -23,8 +23,6 @@ const term = document.getElementById("term"),
   tin = document.getElementById("tin");
 const socials = [
   ["instagram", "https://instagram.com/creestee_"],
-  ["tiktok", "https://tiktok.com/@cristiannmih"],
-  ["snapchat", "https://www.snapchat.com/add/cristianmih"],
   ["facebook", "https://www.facebook.com/cristian.mihailescu2"],
   ["revolut", "https://revolut.me/creestee"],
 ];
