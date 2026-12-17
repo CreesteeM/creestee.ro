@@ -72,9 +72,11 @@ $("#mail").href = "mailto:" + email;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 document.querySelector("#yr").textContent = new Date().getFullYear();
 const portrait = document.querySelector(".portrait video");
-// the 2 MB clip has no src in the HTML, so phones (and Safari, which ignores preload="none") never fetch it
-if (!reduced.matches && matchMedia("(min-width: 741px)").matches) {
-  portrait.src = portrait.dataset.src;
+// no src in the HTML (Safari ignores preload="none"): phones get the 270 KB cut, Data Saver gets the poster only
+if (!reduced.matches && !navigator.connection?.saveData) {
+  portrait.src = matchMedia("(min-width: 741px)").matches
+    ? portrait.dataset.src
+    : portrait.dataset.srcMobile;
   portrait.play().catch(() => {});
 }
 for (const trigger of document.querySelectorAll("[data-dialog]")) {
