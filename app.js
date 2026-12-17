@@ -5,9 +5,9 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 if (english) {
   document.documentElement.lang = "en";
   document.title =
-    "Cristian Mihailescu — iOS Developer & Founder of Promptera Hub";
+    "Cristian Mihailescu — Founder of Promptera Hub & iOS Developer";
   $('meta[name="description"]').content =
-    "Cristian Mihailescu’s projects, from Constellation at HACKSTAGE to iOS apps, automation and hybrid car software.";
+    "Cristian Mihailescu, founder of Promptera Hub and iOS developer. Custom apps, business automation and connected devices.";
   $('meta[property="og:description"]').content = $(
     'meta[name="description"]',
   ).content;
@@ -88,16 +88,16 @@ const cmds = {
   help: () =>
     out(
       tr(
-        "comenzi: whoami, about, skills, proiecte, socials, contact, ls, cat, cd, date, echo, clear",
-        "commands: whoami, about, skills, projects, socials, contact, ls, cat, cd, date, echo, clear",
+        "comenzi: whoami, about, skills, promptera, proiecte, socials, contact, ls, cat, cd, date, echo, clear",
+        "commands: whoami, about, skills, promptera, projects, socials, contact, ls, cat, cd, date, echo, clear",
       ),
     ),
   whoami: () => out("cristian mihailescu"),
   about: () =>
     out(
       tr(
-        "Dezvoltator iOS și fondator Promptera Hub.",
-        "iOS developer and founder of Promptera Hub.",
+        "Fondator Promptera Hub și dezvoltator iOS.",
+        "Founder of Promptera Hub and iOS developer.",
       ),
     ),
   skills: () =>
@@ -303,3 +303,20 @@ cmds.stars = () => {
   sky.scrollIntoView({ block: "center" });
   sky.click();
 };
+
+const question = $("#question");
+const answer = $("#answer");
+const initialExample = [question.textContent.trim(), answer.textContent.trim()];
+answer.textContent = initialExample[1];
+const examples = document.querySelectorAll(".examples button");
+for (const button of examples) {
+  button.addEventListener("click", () => {
+    const data = button.dataset;
+    question.textContent =
+      tr(data.roQuestion, data.enQuestion) ?? initialExample[0];
+    answer.textContent = tr(data.roAnswer, data.enAnswer) ?? initialExample[1];
+    for (const item of examples)
+      item.setAttribute("aria-pressed", String(button === item));
+  });
+}
+cmds.promptera = () => go("promptera");
