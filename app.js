@@ -67,12 +67,16 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
-const email = document.querySelector("#mail").href.slice(7);
+const email = $("#mail").textContent.slice(0, -2);
+$("#mail").href = "mailto:" + email;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 document.querySelector("#yr").textContent = new Date().getFullYear();
 const portrait = document.querySelector(".portrait video");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+// the 2 MB clip has no src in the HTML, so phones (and Safari, which ignores preload="none") never fetch it
+if (!reduced.matches && matchMedia("(min-width: 741px)").matches) {
+  portrait.src = portrait.dataset.src;
   portrait.play().catch(() => {});
+}
 for (const trigger of document.querySelectorAll("[data-dialog]")) {
   const panel = document.getElementById(trigger.dataset.dialog);
   const clip = panel.querySelector("video");
@@ -130,8 +134,8 @@ const cmds = {
   about: () =>
     out(
       tr(
-        "Fondator Promptera Hub și dezvoltator iOS.",
-        "Founder of Promptera Hub and iOS developer.",
+        "Dezvoltator iOS și fondator Promptera Hub.",
+        "iOS developer and founder of Promptera Hub.",
       ),
     ),
   skills: () =>
@@ -141,11 +145,11 @@ const cmds = {
         "iOS · Bluetooth · OBD · Home Assistant · automation · web",
       ),
     ),
-  socials: () => socials.forEach(([n, u]) => out(link(n + " ↗", u))),
+  socials: () => socials.forEach(([n, u]) => out(link(n + " ↗︎", u))),
   contact: () => {
-    out(link("Promptera Hub ↗", $(".phMail").href));
+    out(link("Promptera Hub ↗︎", $(".phMail").href));
     out(link(email + " ✉", "mailto:" + email));
-    out(link("LinkedIn ↗", socials[1][1]));
+    out(link("LinkedIn ↗︎", socials[1][1]));
   },
   ls: () =>
     out(
@@ -201,7 +205,7 @@ const cmds = {
   exit: () => term.close(),
 };
 cmds.projects = cmds.proiecte;
-cmds.revolut = () => out(link("Revolut ↗", "https://revolut.me/creestee"));
+cmds.revolut = () => out(link("Revolut ↗︎", "https://revolut.me/creestee"));
 cmds.links = cmds.socials;
 cmds.pasiuni = cmds.skills;
 const hist = [];
@@ -340,19 +344,4 @@ cmds.stars = () => {
   sky.click();
 };
 
-const question = $("#question");
-const answer = $("#answer");
-const initialExample = [question.textContent.trim(), answer.textContent.trim()];
-answer.textContent = initialExample[1];
-const examples = document.querySelectorAll(".examples button");
-for (const button of examples) {
-  button.addEventListener("click", () => {
-    const data = button.dataset;
-    question.textContent =
-      tr(data.roQuestion, data.enQuestion) ?? initialExample[0];
-    answer.textContent = tr(data.roAnswer, data.enAnswer) ?? initialExample[1];
-    for (const item of examples)
-      item.setAttribute("aria-pressed", String(button === item));
-  });
-}
 cmds.promptera = () => go("promptera");

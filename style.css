@@ -1253,7 +1253,7 @@ time {
   padding: 68px 0;
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 680px);
   gap: 7%;
   align-items: center;
 }
@@ -1340,18 +1340,6 @@ time {
     gap: 16px;
   }
 }
-@font-face {
-  font-family: DM;
-  src: url(assets/DMSans_700Bold.woff2);
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Lora;
-  src: url(assets/Lora_400Regular_Italic.woff2);
-  font-style: italic;
-  font-display: swap;
-}
 .phNav {
   color: #d1ceff;
   white-space: nowrap;
@@ -1390,70 +1378,6 @@ time {
   border-bottom: 1px solid #ffffff50;
   padding: 6px 0;
 }
-.dialogCard {
-  overflow: hidden;
-  border-radius: 24px;
-  color: #19223a;
-  box-shadow: 0 20px 72px #4f49de16;
-  align-self: stretch;
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-}
-.phQuestion,
-.phAnswer {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(22px, 2.4vw, 36px);
-  gap: 22px;
-}
-.phQuestion {
-  color: white;
-  background: #4f49de;
-}
-.phQuestion img {
-  width: 44%;
-  margin: -2% 0 0 -1.6%;
-}
-#question {
-  font:
-    italic clamp(24px, 2.3vw, 34px)/1.14 Lora,
-    serif;
-  letter-spacing: -0.04em;
-}
-.phAnswer {
-  background: #f7f6f2;
-}
-#answer {
-  font:
-    700 clamp(28px, 2.7vw, 41px)/1.04 DM,
-    sans-serif;
-  letter-spacing: -0.055em;
-}
-#answer:after {
-  content: "";
-  display: inline-block;
-  background: #e94c3d;
-  width: 0.2em;
-  height: 0.2em;
-  margin-left: 0.06em;
-}
-.examples {
-  display: flex;
-  gap: 7px;
-}
-.examples button {
-  border: 1px solid #19223a44;
-  border-radius: 24px;
-  padding: 8px 15px;
-  font-size: 14px;
-  font-weight: 550;
-}
-.examples button:hover,
-.examples button[aria-pressed="true"] {
-  color: white;
-  background: #19223a;
-}
 @media (min-width: 741px) and (max-width: 900px) {
   header nav {
     gap: 14px;
@@ -1464,19 +1388,10 @@ time {
   .venture .actions {
     gap: 10px;
   }
-  .dialogCard {
-    align-self: center;
-  }
 }
 @media (max-width: 740px) {
   .venture {
     gap: 30px;
-  }
-  .dialogCard {
-    min-height: 354px;
-  }
-  .phQuestion img {
-    width: 158px;
   }
   header nav {
     gap: clamp(9px, 2vw, 15px);
@@ -1501,10 +1416,6 @@ time {
   .phMail {
     font-size: 14px;
   }
-  .examples button {
-    padding: 9px 13px;
-    font-size: 13px;
-  }
 }
 @media (max-width: 390px) {
   header nav {
@@ -1519,9 +1430,6 @@ time {
   }
   .terminal {
     font-size: 10px;
-  }
-  .examples button {
-    padding: 8px 10px;
   }
 }
 @media (max-width: 355px) {
