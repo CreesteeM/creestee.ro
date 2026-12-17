@@ -134,15 +134,15 @@ header .pill {
 }
 .portrait {
   position: absolute;
-  inset: 0 0 0 35%;
+  inset: 0 0 0 3%;
   z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, #000 50%);
+  mask-image: linear-gradient(90deg, transparent 15%, #000 65%);
 }
 .portrait video {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  object-position: 48% 40%;
+  object-position: 79% top;
   filter: saturate(0.7);
 }
 .portrait:after {
@@ -1195,5 +1195,13 @@ time {
   }
   .flow:after {
     font-size: 9px;
+  }
+}
+@media (max-width: 740px) {
+  .portrait video {
+    object-position: 100% top;
+  }
+  .signature {
+    top: min(49vw, 260px);
   }
 }
