@@ -1,28 +1,59 @@
 const $ = (selector) => document.querySelector(selector);
-const english = new URLSearchParams(location.search).get("lang") === "en";
+const english = document.documentElement.lang === "en";
 const tr = (ro, en) => (english ? en : ro);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-if (english) {
-  document.documentElement.lang = "en";
-  document.title =
-    "Cristian Mihailescu — Founder of Promptera Hub & iOS Developer";
-  $('meta[name="description"]').content =
-    "Cristian Mihailescu, founder of Promptera Hub and iOS developer. Custom apps, business automation and connected devices.";
-  $('meta[property="og:description"]').content = $(
-    'meta[name="description"]',
-  ).content;
-  for (const node of document.querySelectorAll("[data-en]"))
-    node.textContent = node.dataset.en;
-  for (const node of document.querySelectorAll("[data-label]"))
-    node.ariaLabel = node.dataset.label;
-  for (const node of document.querySelectorAll("[data-alt]"))
-    node.alt = node.dataset.alt;
-  Object.assign($(".lang"), {
-    textContent: "RO",
-    hreflang: "ro",
-    ariaLabel: "Română",
-    href: "./",
+if (!english && new URLSearchParams(location.search).get("lang") === "en") {
+  const target = new URL(location.href);
+  target.pathname = "/en/";
+  target.searchParams.delete("lang");
+  location.replace(target);
+}
+const menuButton = $(".menuToggle");
+const nav = $("header nav");
+function showMenu(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+}
+menuButton.onclick = () =>
+  showMenu(menuButton.getAttribute("aria-expanded") !== "true");
+document.addEventListener("click", (e) => {
+  if (!menuButton.contains(e.target)) showMenu(false);
+});
+nav.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Escape" &&
+    menuButton.getAttribute("aria-expanded") === "true"
+  ) {
+    showMenu(false);
+    menuButton.focus();
+  }
+});
+nav.addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !nav.contains(e.relatedTarget)) showMenu(false);
+});
+matchMedia("(max-width:740px)").addEventListener("change", () =>
+  showMenu(false),
+);
+function updateProgress() {
+  const extent = document.documentElement.scrollHeight - innerHeight;
+  $(".reading").style.transform =
+    "scaleX(" +
+    Math.max(0, Math.min(1, extent > 0 ? scrollY / extent : 0)) +
+    ")";
+}
+addEventListener("scroll", updateProgress, { passive: true });
+addEventListener("resize", updateProgress);
+addEventListener("load", updateProgress);
+updateProgress();
+if (!reduced.matches && "IntersectionObserver" in window) {
+  const enter = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (entry.isIntersecting) {
+        entry.target.classList.add("entered");
+        enter.unobserve(entry.target);
+      }
   });
+  for (const section of document.querySelectorAll("main > section.wrap"))
+    enter.observe(section);
 }
 $(".lang").addEventListener("click", (e) => {
   e.currentTarget.hash = location.hash;
@@ -55,17 +86,20 @@ for (const trigger of document.querySelectorAll("[data-dialog]")) {
   panel.onclick = (e) => {
     if (e.target === panel) panel.close();
   };
-  panel.onclose = () => clip?.pause();
+  panel.onclose = () => {
+    clip?.pause();
+    if (trigger.classList.contains("terminal") && menuButton.offsetWidth)
+      menuButton.focus({ preventScroll: true });
+  };
 }
 const term = document.getElementById("term"),
   tout = document.getElementById("tout"),
   tin = document.getElementById("tin");
 const socials = [
   ["github", "https://github.com/CreesteeM"],
-  ["linkedin", document.querySelector('.primary a[href*="linkedin"]').href],
+  ["linkedin", document.querySelector('.list a[href*="linkedin"]').href],
   ["instagram", "https://instagram.com/creestee_"],
   ["facebook", "https://www.facebook.com/cristian.mihailescu2"],
-  ["revolut", "https://revolut.me/creestee"],
 ];
 const out = (content, cls = "o") => {
   const d = document.createElement("div");
@@ -109,6 +143,7 @@ const cmds = {
     ),
   socials: () => socials.forEach(([n, u]) => out(link(n + " ↗", u))),
   contact: () => {
+    out(link("Promptera Hub ↗", $(".phMail").href));
     out(link(email + " ✉", "mailto:" + email));
     out(link("LinkedIn ↗", socials[1][1]));
   },
@@ -166,6 +201,7 @@ const cmds = {
   exit: () => term.close(),
 };
 cmds.projects = cmds.proiecte;
+cmds.revolut = () => out(link("Revolut ↗", "https://revolut.me/creestee"));
 cmds.links = cmds.socials;
 cmds.pasiuni = cmds.skills;
 const hist = [];

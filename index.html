@@ -11,46 +11,108 @@
       content="Cristian Mihailescu, fondator Promptera Hub și dezvoltator iOS. Aplicații la comandă, automatizări pentru firme și proiecte pentru dispozitive conectate."
       name="description"
     />
-    <meta content="Cristian Mihailescu — creestee" property="og:title" />
+    <link rel="canonical" href="https://creestee.ro/" />
+    <link rel="alternate" hreflang="ro" href="https://creestee.ro/" />
+    <link rel="alternate" hreflang="en" href="https://creestee.ro/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://creestee.ro/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
     <meta
-      content="Fondator Promptera Hub și dezvoltator iOS. Descoperă Dialog, Hyto și Constellation."
+      property="og:title"
+      content="Cristian Mihailescu — Fondator Promptera Hub și dezvoltator iOS"
+    />
+    <meta
       property="og:description"
+      content="Aplicații și automatizări pentru firme. Descoperă Dialog, Hyto și Constellation."
     />
     <meta
-      content="https://creestee.ro/assets/portrait.jpg"
       property="og:image"
+      content="https://creestee.ro/assets/social-ro.jpg"
     />
-    <meta content="https://creestee.ro/" property="og:url" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cristian Mihailescu — Fondator Promptera Hub și dezvoltator iOS"
+    />
+    <meta property="og:url" content="https://creestee.ro/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://creestee.ro/#cristian",
+            "name": "Cristian Mihailescu",
+            "alternateName": "creestee",
+            "url": "https://creestee.ro/",
+            "image": "https://creestee.ro/assets/portrait.jpg",
+            "jobTitle": "Fondator Promptera Hub și dezvoltator iOS",
+            "sameAs": [
+              "https://github.com/CreesteeM",
+              "https://www.linkedin.com/in/cristian-mihailescu-b494a2270/"
+            ],
+            "worksFor": {
+              "@id": "https://creestee.ro/#promptera"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://creestee.ro/#promptera",
+            "name": "Promptera Hub",
+            "url": "https://creestee.ro/#promptera",
+            "logo": "https://creestee.ro/assets/promptera.svg",
+            "email": "contact@promptera.ro",
+            "founder": {
+              "@id": "https://creestee.ro/#cristian"
+            }
+          }
+        ]
+      }
+    </script>
     <meta content="#101011" name="theme-color" />
-    <link href="assets/cm.svg" rel="icon" />
-    <link href="style.css?v=cm5" rel="stylesheet" />
-    <script defer="" src="app.js?v=cm5"></script>
+    <link href="/assets/cm.svg" rel="icon" />
+    <link href="/style.css?v=cm6" rel="stylesheet" />
+    <script defer="" src="/app.js?v=cm6"></script>
   </head>
   <body>
+    <div class="reading" aria-hidden="true"></div>
     <header class="wrap">
       <a class="brand" href="#"
-        ><img alt="CM" data-alt="CM" src="assets/cm.svg" />creestee<span
+        ><img alt="CM" data-alt="CM" src="/assets/cm.svg" />creestee<span
           >.</span
         ></a
       >
       <nav>
         <a class="phNav" href="#promptera"
-          ><img src="assets/promptera-simbol-iris.svg" alt="" />Promptera<span>
+          ><img src="/assets/promptera-simbol-iris.svg" alt="" />Promptera<span>
             Hub</span
           ></a
         >
-        <a data-en="Projects" href="#proiecte">Proiecte</a
-        ><a data-en="About" href="#despre">Despre</a>
-        <a aria-label="English" class="lang" href="?lang=en" hreflang="en">EN</a
-        ><button
-          aria-label="Deschide terminalul"
-          class="terminal"
-          data-dialog="term"
-          data-label="Open terminal"
+        <button
+          class="menuToggle"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Meniu"
+          data-label="Menu"
         >
-          ⌘ K
+          <i></i><i></i>
         </button>
-        <a class="pill" href="#linkuri">Contact <span>↗</span></a>
+        <div id="menu">
+          <a data-en="Projects" href="#proiecte">Proiecte</a>
+          <a data-en="About" href="#despre">Despre</a>
+          <a aria-label="English" class="lang" href="/en/" hreflang="en">EN</a>
+          <button
+            aria-label="Deschide terminalul"
+            class="terminal"
+            data-dialog="term"
+            data-label="Open terminal"
+          >
+            <span data-en="Terminal">Terminal</span> ⌘ K
+          </button>
+          <a class="pill" href="#linkuri">Contact <span>↗</span></a>
+        </div>
       </nav>
     </header>
     <main>
@@ -61,9 +123,9 @@
             data-label="Cristian at his desk"
             muted=""
             playsinline=""
-            poster="assets/portrait.jpg"
+            poster="/assets/portrait.jpg"
             preload="none"
-            src="assets/portrait.mp4"
+            src="/assets/portrait.mp4"
           ></video>
         </div>
         <div class="wrap intro">
@@ -73,11 +135,15 @@
             ><i></i><span data-en="iOS developer">Dezvoltator iOS</span>
           </div>
           <h1>Cristian<br />Mihailescu<span>.</span></h1>
+          <p class="lead" data-en="I build where code meets the real world.">
+            Construiesc la intersecția dintre cod și lumea reală.
+          </p>
           <p
-            data-en="I help businesses automate everyday tasks. I also build iPhone apps that connect to cars and help friends find each other without internet access."
+            data-en="At Promptera Hub, I help businesses automate everyday tasks. My iPhone apps connect cars and people over Bluetooth."
           >
-            Ajut firmele să automatizeze munca de zi cu zi. Dezvolt și aplicații
-            pentru iPhone, de la diagnoză auto la comunicare fără internet.
+            La Promptera Hub, ajut firmele să automatizeze sarcini repetitive.
+            Pe iPhone, dezvolt aplicații pentru diagnoză auto și comunicare fără
+            internet.
           </p>
           <div class="actions">
             <a class="pill gold" href="#promptera"
@@ -142,7 +208,7 @@
         </div>
         <div class="dialogCard">
           <div class="phQuestion">
-            <img src="assets/promptera.svg" alt="Promptera Hub" />
+            <img src="/assets/promptera.svg" alt="Promptera Hub" />
             <div
               id="question"
               data-en="Do we have to retype each order to invoice it?"
@@ -254,11 +320,11 @@
             <img
               alt="Ghidare către Mihai, aflat la 8,2 metri"
               data-alt="Directions to Mihai, 8.2 metres away"
-              src="assets/finder-demo.webp"
+              src="/assets/finder-demo.webp"
             /><img
               alt="Harta grupului pe terenul festivalului"
               data-alt="Map of friends at the festival"
-              src="assets/map-demo.webp"
+              src="/assets/map-demo.webp"
             />
             <button
               aria-label="Unește stelele"
@@ -279,7 +345,7 @@
                 alt="Telemetrie Hyto"
                 data-alt="Hyto telemetry"
                 loading="lazy"
-                src="assets/hyto.jpg"
+                src="/assets/hyto.jpg"
               />
               <div class="simlabel">
                 <span data-en="Simulation">Simulare</span> / HYTO
@@ -405,7 +471,7 @@
                 alt="Comenzile din C-HR Key"
                 data-alt="C-HR Key controls"
                 loading="lazy"
-                src="assets/chr-key.jpg"
+                src="/assets/chr-key.jpg"
               />
               <div class="simlabel">
                 <span data-en="Simulation">Simulare</span> / C-HR
@@ -661,19 +727,57 @@
       <section class="wrap" id="linkuri">
         <h2><span data-en="Let’s talk">Hai să vorbim</span><span>.</span></h2>
         <div class="primary">
-          <a href="mailto:creesteem@gmail.com" id="mail"
-            >creesteem@gmail.com ↗</a
-          ><a href="https://github.com/CreesteeM">GitHub ↗</a
-          ><a href="https://www.linkedin.com/in/cristian-mihailescu-b494a2270/"
-            >LinkedIn ↗</a
-          ><a
-            class="pill gold"
-            download=""
-            href="assets/Cristian-Mihailescu.vcf"
-            ><span data-en="Save contact">Salvează contactul</span> ↓</a
-          >
+          <div class="business">
+            <div class="eyebrow" data-en="For businesses">Pentru firme</div>
+            <h3>Promptera Hub</h3>
+            <p
+              data-en="What would you like to simplify for your team? Tell me how you do it today."
+            >
+              Ce ai vrea să simplifici în echipa ta? Scrie-mi cum lucrați acum.
+            </p>
+            <a class="address" href="mailto:contact@promptera.ro"
+              >contact@promptera.ro ↗</a
+            >
+            <div class="resources">
+              <a
+                class="pill"
+                href="mailto:contact@promptera.ro?subject=Proiect%20Promptera%20Hub"
+                ><span data-en="Discuss a project">Discută un proiect</span>
+                ↗</a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow" data-en="Personal">Personal</div>
+            <h3>Cristian Mihailescu</h3>
+            <p
+              data-en="For questions about my projects, events or collaborations, email me directly."
+            >
+              Pentru întrebări despre proiectele mele, evenimente sau
+              colaborări, scrie-mi direct.
+            </p>
+            <a class="address" href="mailto:creesteem@gmail.com" id="mail"
+              >creesteem@gmail.com ↗</a
+            >
+            <div class="resources">
+              <a
+                class="pill gold"
+                href="/assets/Cristian-Mihailescu-CV-ro.pdf"
+                download
+                ><span data-en="Download CV">Descarcă CV</span> ↓</a
+              ><a href="/assets/Cristian-Mihailescu.vcf" download
+                ><span data-en="Save contact">Salvează contactul</span> ↓</a
+              >
+            </div>
+          </div>
         </div>
-        <nav class="list">
+        <nav class="list" aria-label="Profiluri" data-label="Profiles">
+          <a class="link" href="https://github.com/CreesteeM">GitHub ↗</a
+          ><a
+            class="link"
+            href="https://www.linkedin.com/in/cristian-mihailescu-b494a2270/"
+            >LinkedIn ↗</a
+          >
           <a
             class="link"
             href="https://instagram.com/creestee_"
@@ -704,20 +808,6 @@
             ><span class="handle" data-s="">cristian.mihailescu2</span
             ><span class="arr">→</span></a
           >
-          <a
-            class="link"
-            href="https://revolut.me/creestee"
-            rel="noopener"
-            target="_blank"
-          >
-            <svg viewBox="0 0 24 24">
-              <path d="M7 21V3h6a5 5 0 0 1 0 10H7"></path>
-              <path d="M12.5 13 18 21"></path>
-            </svg>
-            <span class="name">Revolut</span
-            ><span class="handle" data-s="">revolut.me/creestee</span
-            ><span class="arr">→</span></a
-          >
         </nav>
       </section>
     </main>
@@ -735,9 +825,9 @@
         ><video
           controls=""
           playsinline=""
-          poster="assets/map-demo.webp"
+          poster="/assets/map-demo.webp"
           preload="none"
-          src="assets/demo-constellation.mp4"
+          src="/assets/demo-constellation.mp4"
         ></video>
       </div>
     </dialog>
@@ -795,7 +885,7 @@
         </div>
         <img
           loading="lazy"
-          src="assets/finder-demo.webp"
+          src="/assets/finder-demo.webp"
           alt="Ghidare spre un prieten"
           data-alt="Directions to a friend"
         />
@@ -834,7 +924,7 @@
         </div>
         <img
           loading="lazy"
-          src="assets/hyto-system.webp"
+          src="/assets/hyto-system.webp"
           alt="Datele motoarelor electrice și frânarea"
           data-alt="Electric motor readings and braking"
         />
@@ -871,7 +961,7 @@
         </div>
         <img
           loading="lazy"
-          src="assets/chr-key.jpg"
+          src="/assets/chr-key.jpg"
           alt="Comenzile pentru Toyota C-HR"
           data-alt="Toyota C-HR controls"
         />
