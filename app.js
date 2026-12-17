@@ -1,3 +1,41 @@
+const $ = (selector) => document.querySelector(selector);
+const english = new URLSearchParams(location.search).get("lang") === "en";
+const tr = (ro, en) => (english ? en : ro);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+if (english) {
+  document.documentElement.lang = "en";
+  document.title =
+    "Cristian Mihailescu — Software Developer & Founder of Promptera Hub";
+  $('meta[name="description"]').content =
+    "Cristian Mihailescu’s projects, from Constellation at HACKSTAGE to iOS apps, automation and hybrid car software.";
+  $('meta[property="og:description"]').content = $(
+    'meta[name="description"]',
+  ).content;
+  for (const node of document.querySelectorAll("[data-en]"))
+    node.textContent = node.dataset.en;
+  for (const node of document.querySelectorAll("[data-label]"))
+    node.ariaLabel = node.dataset.label;
+  for (const node of document.querySelectorAll("[data-alt]"))
+    node.alt = node.dataset.alt;
+  Object.assign($(".lang"), {
+    textContent: "RO",
+    hreflang: "ro",
+    ariaLabel: "Română",
+    href: "./",
+  });
+}
+$(".lang").addEventListener("click", (e) => {
+  e.currentTarget.hash = location.hash;
+});
+const formatClock = new Intl.DateTimeFormat("ro-RO", {
+  timeStyle: "medium",
+  timeZone: "Europe/Bucharest",
+});
+function tick() {
+  $("time").textContent = formatClock.format(new Date());
+}
+tick();
+setInterval(tick, 1000);
 const email = document.querySelector("#mail").href.slice(7);
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 document.querySelector("#yr").textContent = new Date().getFullYear();
@@ -22,6 +60,8 @@ const term = document.getElementById("term"),
   tout = document.getElementById("tout"),
   tin = document.getElementById("tin");
 const socials = [
+  ["github", "https://github.com/CreesteeM"],
+  ["linkedin", document.querySelector('.primary a[href*="linkedin"]').href],
   ["instagram", "https://instagram.com/creestee_"],
   ["facebook", "https://www.facebook.com/cristian.mihailescu2"],
   ["revolut", "https://revolut.me/creestee"],
@@ -46,50 +86,85 @@ const go = (id) => (term.close(), document.getElementById(id).scrollIntoView());
 const cmds = {
   help: () =>
     out(
-      "comenzi: whoami, about, skills, proiecte, socials, contact, ls, cat, cd, date, echo, clear",
+      tr(
+        "comenzi: whoami, about, skills, proiecte, socials, contact, ls, cat, cd, date, echo, clear",
+        "commands: whoami, about, skills, projects, socials, contact, ls, cat, cd, date, echo, clear",
+      ),
     ),
   whoami: () => out("cristian mihailescu"),
-  about: () => out("Dezvoltator software și fondator Promptera Hub."),
+  about: () =>
+    out(
+      tr(
+        "Dezvoltator software și fondator Promptera Hub.",
+        "Software developer and founder of Promptera Hub.",
+      ),
+    ),
   skills: () =>
-    out("software · home assistant · ai · car coding · automatizări · web"),
+    out(
+      tr(
+        "software · home assistant · ai · car coding · automatizări · web",
+        "software · home assistant · ai · car coding · automation · web",
+      ),
+    ),
   socials: () => socials.forEach(([n, u]) => out(link(n + " ↗", u))),
   contact: () => {
     out(link(email + " ✉", "mailto:" + email));
-    out(link("sau pe instagram ↗", socials[0][1]));
+    out(link("LinkedIn ↗", socials[1][1]));
   },
   ls: () =>
-    out("despre/  proiecte/  linkuri/  pasiuni.txt  despre.txt  contact.txt"),
+    out(
+      tr(
+        "despre/  proiecte/  linkuri/  pasiuni.txt  despre.txt  contact.txt",
+        "about/  projects/  links/  skills.txt  about.txt  contact.txt",
+      ),
+    ),
   proiecte: () => {
     out("Constellation · Hyto · C-HR Key · Smart Home · MASIV · PlayKid");
     go("proiecte");
   },
   cat: (f) =>
-    f === "pasiuni.txt"
+    ["pasiuni.txt", "skills.txt"].includes(f)
       ? cmds.skills()
-      : f === "despre.txt"
+      : ["despre.txt", "about.txt"].includes(f)
         ? cmds.about()
         : f === "contact.txt"
           ? cmds.contact()
-          : out(`cat: ${f || "?"}: fișier inexistent`, "err"),
+          : out(
+              `cat: ${f || "?"}: ${tr("fișier inexistent", "file not found")}`,
+              "err",
+            ),
   cd: (d) =>
-    /^despre/.test(d)
-      ? (go("despre"), out("→ despre/"))
-      : /^linkuri/.test(d)
-        ? (go("linkuri"), out("→ linkuri/"))
-        : /^proiecte/.test(d)
-          ? (go("proiecte"), out("→ proiecte/"))
-          : out(`cd: ${d || "~"}: nu există`, "err"),
+    /^(despre|about)/.test(d)
+      ? (go("despre"), out(tr("→ despre/", "→ about/")))
+      : /^(linkuri|links)/.test(d)
+        ? (go("linkuri"), out(tr("→ linkuri/", "→ links/")))
+        : /^(proiecte|projects)/.test(d)
+          ? (go("proiecte"), out(tr("→ proiecte/", "→ projects/")))
+          : out(`cd: ${d || "~"}: ${tr("nu există", "not found")}`, "err"),
   date: () =>
-    out(new Date().toLocaleString("ro-RO", { timeZone: "Europe/Bucharest" })),
+    out(
+      new Date().toLocaleString(tr("ro-RO", "en-GB"), {
+        timeZone: "Europe/Bucharest",
+      }),
+    ),
   echo: (t) => out(t),
   clear: () => {
     tout.querySelectorAll(".ul").forEach((n) => n.remove());
     term.classList.add("cleared");
   },
-  sudo: () => out("nice try 😏 permisiune refuzată", "err"),
-  rm: () => out("frumos încercat. sistemul e protejat 🔒", "err"),
-  exit: () => out("nu scapi așa ușor 🙂"),
+  sudo: () =>
+    out(
+      tr("nice try 😏 permisiune refuzată", "nice try 😏 permission denied"),
+      "err",
+    ),
+  rm: () =>
+    out(
+      tr("frumos încercat. sistemul e protejat 🔒", "system protected 🔒"),
+      "err",
+    ),
+  exit: () => term.close(),
 };
+cmds.projects = cmds.proiecte;
 cmds.links = cmds.socials;
 cmds.pasiuni = cmds.skills;
 const hist = [];
@@ -108,7 +183,13 @@ tin.addEventListener("keydown", (e) => {
       f = cmds[c.toLowerCase()];
     Object.hasOwn(cmds, c.toLowerCase())
       ? f(rest.join(" "))
-      : out(`comandă necunoscută: ${c} — scrie help`, "err");
+      : out(
+          tr(
+            `comandă necunoscută: ${c} — scrie help`,
+            `unknown command: ${c} — type help`,
+          ),
+          "err",
+        );
     tout.scrollTop = tout.scrollHeight;
   } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
@@ -124,3 +205,100 @@ tin.addEventListener("keydown", (e) => {
     }
   }
 });
+$(".shortcut").onclick = () => $(".terminal").click();
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (term.open) term.close();
+    else if (!document.querySelector("dialog[open]")) $(".terminal").click();
+  }
+});
+const hero = $(".hero");
+hero.onpointermove = (e) => {
+  if (reduced.matches) return;
+  const box = hero.getBoundingClientRect();
+  hero.style.setProperty("--x", e.clientX - box.left + "px");
+  hero.style.setProperty("--y", e.clientY - box.top + "px");
+};
+const sky = $("#sky"),
+  stars = [
+    [25, 121],
+    [86, 42],
+    [165, 80],
+    [205, 24],
+    [287, 71],
+    [368, 35],
+    [348, 139],
+    [233, 130],
+  ];
+for (const [x, y] of stars) {
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("cx", x);
+  dot.setAttribute("cy", y);
+  dot.setAttribute("r", 3);
+  $("#sky g").append(dot);
+}
+function connect(x, y) {
+  const near = stars.filter(([a, b]) => Math.hypot(a - x, b - y) < 168);
+  $("#sky path").setAttribute(
+    "d",
+    near.map((pair) => "M" + pair + "L" + x + "," + y).join(" "),
+  );
+}
+sky.onpointermove = (e) => {
+  const svg = $("#sky svg");
+  const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+    svg.getScreenCTM().inverse(),
+  );
+  connect(clamp(point.x, 0, 400), clamp(point.y, 0, 180));
+};
+sky.onclick = () => {
+  const full = "M" + stars.join("L") + "Z M165 80L233 130 287 71";
+  if ($("#sky path").getAttribute("d") === full) connect(197, 90);
+  else $("#sky path").setAttribute("d", full);
+};
+sky.onpointerleave = (e) => {
+  if (e.pointerType === "mouse") connect(197, 90);
+};
+connect(197, 90);
+const gas = $("#gas");
+let lastSpeed = gas.valueAsNumber;
+gas.oninput = () => {
+  const v = gas.valueAsNumber;
+  $("#speed").value = v;
+  $("#speedArc").setAttribute("stroke-dasharray", (v * 260) / 120 + " 360");
+  $(".flow i").style.animationDuration = (v ? 1.7 - v / 95 : 0) + "s";
+  $(".flow i").style.animationDirection = v < lastSpeed ? "reverse" : "normal";
+  $(".flow").dataset.mode = !v
+    ? "STOP"
+    : v < lastSpeed
+      ? tr("RECUPERARE", "REGEN")
+      : "EV";
+  lastSpeed = v;
+};
+function toggle(selector, off, on) {
+  const button = $(selector);
+  button.onclick = () => {
+    const active = button.ariaPressed !== "true";
+    button.ariaPressed = String(active);
+    button.parentElement.classList.toggle("on", active);
+
+    button.lastElementChild.textContent = active ? on : off;
+  };
+}
+toggle("#key", tr("Descuie", "Unlock"), tr("Încuie", "Lock"));
+toggle(
+  "#lights",
+  tr("Aprinde luminile", "Turn lights on"),
+  tr("Stinge luminile", "Turn lights off"),
+);
+cmds.toyota = () => {
+  term.close();
+  $("#key").scrollIntoView({ block: "center" });
+  $("#key").click();
+};
+cmds.stars = () => {
+  term.close();
+  sky.scrollIntoView({ block: "center" });
+  sky.click();
+};

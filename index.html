@@ -1,41 +1,46 @@
 <!doctype html>
+
 <html lang="ro">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>
       Cristian Mihailescu — Dezvoltator software și fondator Promptera Hub
     </title>
     <meta
-      name="description"
       content="Proiectele lui Cristian Mihailescu, fondator Promptera Hub. Constellation la HACKSTAGE, aplicații iOS, automatizări și software pentru mașini hibride."
+      name="description"
     />
-    <meta property="og:title" content="Cristian Mihailescu — creestee" />
+    <meta content="Cristian Mihailescu — creestee" property="og:title" />
     <meta
-      property="og:description"
       content="Dezvoltator software și fondator Promptera Hub. Descoperă Constellation, prototipul iOS cu care am participat la HACKSTAGE."
+      property="og:description"
     />
-    <meta property="og:image" content="https://creestee.ro/assets/me.jpg" />
-    <meta property="og:url" content="https://creestee.ro/" />
-    <meta name="theme-color" content="#101011" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e0e10'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='600' text-anchor='middle' fill='%23d6b273'>CM</text></svg>"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <script src="app.js" defer></script>
+    <meta content="https://creestee.ro/assets/me.jpg" property="og:image" />
+    <meta content="https://creestee.ro/" property="og:url" />
+    <meta content="#101011" name="theme-color" />
+    <link href="assets/cm.svg" rel="icon" />
+    <link href="style.css?v=cm2" rel="stylesheet" />
+    <script defer="" src="app.js?v=cm2"></script>
   </head>
   <body>
     <header class="wrap">
-      <a class="brand" href="#">creestee<span>.</span></a>
+      <a class="brand" href="#"
+        ><img alt="CM" data-alt="CM" src="assets/cm.svg" />creestee<span
+          >.</span
+        ></a
+      >
       <nav>
-        <a href="#proiecte">Proiecte</a><a href="#despre">Despre</a>
-        <button
+        <a data-en="Projects" href="#proiecte">Proiecte</a
+        ><a data-en="About" href="#despre">Despre</a>
+        <a aria-label="English" class="lang" href="?lang=en" hreflang="en">EN</a
+        ><button
+          aria-label="Deschide terminalul"
           class="terminal"
           data-dialog="term"
-          aria-label="Deschide terminalul"
+          data-label="Open terminal"
         >
-          &gt;_
+          ⌘ K
         </button>
         <a class="pill" href="#linkuri">Contact <span>↗</span></a>
       </nav>
@@ -44,47 +49,87 @@
       <section class="hero">
         <div class="portrait">
           <video
-            muted
-            playsinline
-            preload="none"
-            poster="assets/me.jpg"
-            src="assets/me.mp4"
             aria-label="Cristian la birou"
+            data-label="Cristian at his desk"
+            muted=""
+            playsinline=""
+            poster="assets/me.jpg"
+            preload="none"
+            src="assets/me.mp4"
           ></video>
         </div>
         <div class="wrap intro">
-          <div class="eyebrow">Dezvoltator software</div>
+          <div class="eyebrow">
+            <span data-en="Software developer">Dezvoltator software</span><i></i
+            ><a href="#despre"
+              ><span data-en="Founder">Fondator</span> Promptera Hub</a
+            >
+          </div>
           <h1>Cristian<br />Mihailescu<span>.</span></h1>
-          <p>
-            Fondator <a href="#despre">Promptera Hub</a>. Construiesc aplicații
-            iOS, platforme web și automatizări pentru companii.
+          <p
+            data-en="I build software that connects your phone to the world around you, from your car to your friends at a festival."
+          >
+            Construiesc software care leagă telefonul de lumea din jur, de la
+            mașina ta până la prietenii de la un festival.
           </p>
           <div class="actions">
             <a class="pill gold" href="#proiecte"
-              >Vezi proiectele <span>↓</span></a
+              ><span data-en="Explore projects">Vezi proiectele</span
+              ><span>↓</span></a
             >
             <a class="inline" href="mailto:creesteem@gmail.com"
-              >Scrie-mi <span>↗</span></a
+              ><span data-en="Email me">Scrie-mi</span><span>↗</span></a
             >
           </div>
-          <div class="signature" aria-hidden="true">Cristian</div>
+          <svg
+            aria-hidden="true"
+            class="signature"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.1"
+            viewBox="0 0 240 110"
+          >
+            <path
+              d="M71 37C105 -4 57 3 19 53S29 101 73 56Q81 42 74 53L64 72Q84 47 83 54Q82 64 96 53Q77 84 104 61C129 39 115 52 114 60Q110 81 101 71L126 60L155 17Q99 103 151 57Q142 75 153 68C185 36 167 57 162 62Q148 83 174 60Q166 80 192 55L184 70Q202 49 201 62T232 50M94 45l2 -3M151 49l2 -4M108 45L184 36M39 97Q116 76 222 80"
+              pathLength="1"
+            ></path>
+          </svg>
         </div>
+        <div aria-hidden="true" class="mesh"></div>
       </section>
+      <div class="strip wrap">
+        <div><i></i><span data-en="Romania">România</span> <time></time></div>
+        <a href="#acum"
+          ><span data-en="In progress">În lucru</span> <b>Promptera Hub</b> ↘</a
+        ><button class="shortcut" type="button">
+          ~/creestee   <kbd>⌘ K</kbd>
+        </button>
+      </div>
       <section class="wrap" id="proiecte">
-        <h2>Proiecte selectate<span>.</span></h2>
+        <div class="eyebrow">
+          01   /   <span data-en="Portfolio">Portofoliu</span>
+        </div>
+        <h2>
+          <span data-en="Selected projects">Proiecte selectate</span
+          ><span>.</span>
+        </h2>
         <article class="feature">
           <div class="copy">
-            <div class="eyebrow">
-              HACKSTAGE &nbsp; / &nbsp; Live &amp; Festivals
-            </div>
+            <div class="eyebrow">HACKSTAGE   /   Live &amp; Festivals</div>
             <h3>Constellation</h3>
-            <p>
+            <p
+              data-en="How do you find your friends at a festival when the network goes down? I took part in HACKSTAGE with an iOS prototype that sends messages and locations between nearby phones over Bluetooth."
+            >
               La un festival, cum îți găsești prietenii când cade rețeaua? Am
               participat la HACKSTAGE cu un prototip iOS care folosește
               Bluetooth pentru a trimite mesaje și locații între telefoanele din
               apropiere.
             </p>
-            <p>
+            <p
+              data-en="Each star on the map is a friend. On a compatible iPhone, tap a star to see which way to walk and how far you have to go."
+            >
               Pe hartă, fiecare prieten e o stea. Pe un iPhone compatibil,
               atingi steaua ca să vezi în ce direcție să mergi și câți metri mai
               ai până la prietenul tău.
@@ -92,13 +137,13 @@
             <div class="actions">
               <button class="pill" data-dialog="demo">
                 <svg
-                  width="12"
+                  aria-hidden="true"
                   height="14"
                   viewBox="0 0 12 14"
-                  aria-hidden="true"
+                  width="12"
                 >
-                  <path fill="currentColor" d="M1 1L11 7 1 13Z" /></svg
-                >Vezi demo
+                  <path d="M1 1L11 7 1 13Z" fill="currentColor"></path></svg
+                ><span data-en="Watch demo">Vezi demo</span>
               </button>
               <a
                 class="inline"
@@ -109,23 +154,135 @@
           </div>
           <div class="phones">
             <img
-              src="assets/finder-demo.webp"
               alt="Ghidare către Mihai, aflat la 8,2 metri"
+              data-alt="Directions to Mihai, 8.2 metres away"
+              src="assets/finder-demo.webp"
             /><img
-              src="assets/map-demo.webp"
               alt="Harta grupului pe terenul festivalului"
+              data-alt="Map of friends at the festival"
+              src="assets/map-demo.webp"
             />
+            <button
+              aria-label="Unește stelele"
+              data-label="Connect the stars"
+              id="sky"
+            >
+              <svg aria-hidden="true" viewBox="0 0 400 180">
+                <path></path>
+                <g></g></svg
+              ><span data-en="Connect the stars">Unește stelele</span>
+            </button>
           </div>
         </article>
         <div class="pair">
           <article>
             <div class="screen">
-              <img loading="lazy" src="assets/hyto.jpg" alt="Telemetrie Hyto" />
+              <img
+                alt="Telemetrie Hyto"
+                data-alt="Hyto telemetry"
+                loading="lazy"
+                src="assets/hyto.jpg"
+              />
+              <div class="simlabel">
+                <span data-en="Simulation">Simulare</span> / HYTO
+              </div>
+              <div class="dial">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 240 240">
+                  <g opacity=".6">
+                    <path
+                      d="M120 18v10"
+                      transform="rotate(-130 120 120)"
+                    ></path>
+                    <path d="M120 18v5" transform="rotate(-125 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-120 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-115 120 120)"></path>
+                    <path
+                      d="M120 18v10"
+                      transform="rotate(-110 120 120)"
+                    ></path>
+                    <path d="M120 18v5" transform="rotate(-105 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-100 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-95 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(-90 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-85 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-80 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-75 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(-70 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-65 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-60 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-55 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(-50 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-45 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-40 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-35 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(-30 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-25 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-20 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-15 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(-10 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(-5 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(0 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(5 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(10 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(15 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(20 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(25 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(30 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(35 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(40 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(45 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(50 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(55 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(60 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(65 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(70 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(75 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(80 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(85 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(90 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(95 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(100 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(105 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(110 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(115 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(120 120 120)"></path>
+                    <path d="M120 18v5" transform="rotate(125 120 120)"></path>
+                    <path d="M120 18v10" transform="rotate(130 120 120)"></path>
+                  </g>
+                  <circle
+                    cx="120"
+                    cy="120"
+                    pathLength="360"
+                    r="85"
+                    stroke="#ffffff20"
+                    stroke-dasharray="260 360"
+                    stroke-width="5"
+                    transform="rotate(140 120 120)"
+                  ></circle>
+                  <circle
+                    cx="120"
+                    cy="120"
+                    id="speedArc"
+                    pathLength="360"
+                    r="85"
+                    stroke-dasharray="104 360"
+                    stroke-width="5"
+                    transform="rotate(140 120 120)"
+                  ></circle></svg
+                ><output id="speed">48</output>km/h
+                <div class="flow" data-mode="EV">▰ <i></i></div>
+              </div>
+              <label class="slider"
+                ><span data-en="Speed">Viteză</span
+                ><input id="gas" max="120" min="0" type="range" value="48"
+              /></label>
             </div>
             <h3>
               <a href="https://hyto.cristi.app">Hyto <span>↗</span></a>
             </h3>
-            <p>
+            <p
+              data-en="Hyto shows how energy flows through Toyota and Lexus hybrids. I can check the battery over OBD and read fault codes in plain Romanian."
+            >
               Urmăresc pe iPhone cum circulă energia în mașinile hibride Toyota
               și Lexus. Prin conexiunea OBD pot testa bateria și citi
               explicațiile codurilor de eroare în română.
@@ -134,30 +291,141 @@
           <article>
             <div class="screen">
               <img
+                alt="Comenzile din C-HR Key"
+                data-alt="C-HR Key controls"
                 loading="lazy"
                 src="assets/chr-key.jpg"
-                alt="Comenzile din C-HR Key"
               />
+              <div class="simlabel">
+                <span data-en="Simulation">Simulare</span> / C-HR
+              </div>
+              <button aria-pressed="false" id="key">
+                <svg fill="none" viewBox="0 0 100 170">
+                  <defs>
+                    <linearGradient id="steel" x2="1" y2=".6">
+                      <stop stop-color="#fff"></stop>
+                      <stop offset=".34" stop-color="#585756"></stop>
+                      <stop offset=".65" stop-color="#ede7dd"></stop>
+                      <stop offset="1" stop-color="#716a63"></stop>
+                    </linearGradient>
+                    <linearGradient id="fob" x2=".6" y2="1">
+                      <stop stop-color="#424140"></stop>
+                      <stop offset=".5" stop-color="#181819"></stop>
+                      <stop offset="1" stop-color="#070707"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect
+                    fill="url(#fob)"
+                    height="160"
+                    rx="38"
+                    stroke="url(#steel)"
+                    stroke-width="5"
+                    width="90"
+                    x="5"
+                    y="5"
+                  ></rect>
+                  <rect
+                    height="114"
+                    rx="30"
+                    stroke="#ffffff30"
+                    width="72"
+                    x="14"
+                    y="15"
+                  ></rect>
+                  <path d="M14 78H86" stroke="#000"></path>
+                  <path d="M14 79H86" stroke="#fff2"></path>
+                  <g stroke="currentColor" stroke-width="3">
+                    <rect height="17" rx="4" width="22" x="39" y="51"></rect>
+                    <path class="shackle" d="M43 51V44a7 7 0 0 1 14 0v7"></path>
+                    <path
+                      d="M34 108L39 98H61L66 108V114H34ZM39 108H43M57 108H61"
+                    ></path>
+                  </g>
+                  <circle cx="50" cy="26" r="2.5"></circle>
+                  <rect
+                    fill="black"
+                    height="7"
+                    rx="4"
+                    stroke="url(#steel)"
+                    width="34"
+                    x="33"
+                    y="141"
+                  ></rect></svg
+                ><span><span data-en="Unlock">Descuie</span></span>
+              </button>
             </div>
             <h3>C-HR Key</h3>
-            <p>
+            <p
+              data-en="I turned my phone into a car key. The app unlocks my car over Bluetooth as I approach and shows the voltage of its 12 V battery."
+            >
               Mi-am transformat telefonul în cheia mașinii. Aplicația descuie
               mașina prin Bluetooth când mă apropii și îmi arată tensiunea
               bateriei de 12 V.
             </p>
           </article>
         </div>
-        <article class="row">
+        <article class="house">
+          <div class="villa">
+            <div class="simlabel">
+              <span data-en="Simulation">Simulare</span> / HOME
+            </div>
+            <svg aria-hidden="true" viewBox="0 0 440 210">
+              <defs>
+                <linearGradient id="glass" x2="0" y2="1">
+                  <stop stop-color="#ffe4a3"></stop>
+                  <stop offset="1" stop-color="#aa5b27"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="360" cy="42" fill="#e3dfd3" r="18"></circle>
+              <path
+                d="M0 130L86 67 140 92 275 40 440 120V210H0"
+                fill="#192329"
+              ></path>
+              <path d="M45 191V97H99V45H325V107H391V191Z" fill="#303638"></path>
+              <path
+                d="M81 42H338V54H81ZM28 94H407V109H28ZM22 187H414V194H22Z"
+                fill="#101315"
+              ></path>
+              <path
+                d="M108 56H298V94H108ZM59 112H228V185H59ZM268 112H380V185H268Z"
+                fill="#161c22"
+              ></path>
+              <path
+                class="windows"
+                d="M108 56H298V94H108ZM59 112H228V185H59ZM268 112H380V185H268Z"
+                fill="url(#glass)"
+              ></path>
+              <path
+                d="M150 54V94M210 54V94M264 54V94M110 109V185M172 109V185M324 109V185"
+                stroke="#191919"
+                stroke-width="5"
+              ></path>
+              <path
+                d="M76 185V164H86V151H157V164H166V185ZM284 185V151H354V185ZM180 94V75H218V94Z"
+                fill="#101213"
+              ></path>
+              <path
+                d="M237 112V184M245 112V184M253 112V184M261 112V184"
+                stroke="#786850"
+                stroke-width="3"
+              ></path></svg
+            ><button aria-pressed="false" class="pill" id="lights">
+              <span data-en="Turn lights on">Aprinde luminile</span>
+            </button>
+          </div>
           <h3>Smart Home</h3>
-          <p>
+          <p
+            data-en="I control my lights, climate and door locks locally with Home Assistant."
+          >
             Controlez local luminile, climatizarea și încuietorile din casă prin
             Home Assistant.
           </p>
-          <small>Home Assistant</small>
         </article>
         <article class="row">
           <h3>MASIV</h3>
-          <p>
+          <p
+            data-en="A website for a solid wood table maker with a real-time 3D configurator."
+          >
             Site pentru un producător de mese din lemn masiv, cu un configurator
             3D în timp real.
           </p>
@@ -167,90 +435,150 @@
           <h3>
             <a href="https://playkid.ro">PlayKid <span>↗</span></a>
           </h3>
-          <p>
+          <p data-en="An online store for wooden playgrounds made in Romania.">
             Magazin online pentru locuri de joacă din lemn fabricate în România.
           </p>
-          <small>Comerț online</small>
+          <small data-en="E-commerce">Comerț online</small>
         </article>
       </section>
       <section class="wrap" id="despre">
         <div>
-          <div class="eyebrow">Despre mine</div>
-          <h2>Fondator<br />Promptera Hub<span>.</span></h2>
-          <p>
+          <div class="eyebrow" data-en="02 / About me">02 / Despre mine</div>
+          <h2>
+            <span data-en="Founder">Fondator</span><br />Promptera Hub<span
+              >.</span
+            >
+          </h2>
+          <p
+            data-en="I founded Promptera Hub to simplify everyday work for businesses. We build applications, automate processes and manage IT infrastructure."
+          >
             Am fondat Promptera Hub pentru a ajuta companiile să simplifice
             munca de zi cu zi. Dezvoltăm aplicații, automatizăm procese și
             administrăm infrastructura IT.
           </p>
-          <p>
+          <p
+            data-en="In my spare time I write code for the devices I use every day, from my home sensors to my car."
+          >
             În timpul liber, scriu cod pentru dispozitivele pe care le folosesc
             zilnic, de la senzorii din casă până la mașina pe care o conduc.
           </p>
         </div>
         <div class="logo">
-          <img src="assets/promptera.svg" alt="Promptera Hub" />
+          <img
+            alt="Promptera Hub"
+            data-alt="Promptera Hub"
+            src="assets/promptera.svg"
+          />
         </div>
       </section>
+      <section class="wrap journey">
+        <h2>
+          <span data-en="Beyond the code">Dincolo de cod</span><span>.</span>
+        </h2>
+        <ol>
+          <li>
+            <small>06 / 2026</small>
+            <h3>PlayKid</h3>
+            <p>
+              <span data-en="I built an online store for wooden playgrounds."
+                >Am construit magazinul online pentru locuri de joacă din
+                lemn.</span
+              >
+            </p>
+          </li>
+          <li>
+            <small>11 / 2026</small>
+            <h3>Hyto &amp; C-HR Key</h3>
+            <p>
+              <span
+                data-en="I added two personal iPhone projects to my portfolio, one for car diagnostics and one for keyless entry."
+                >Am adăugat în portofoliu două proiecte personale pentru iPhone,
+                unul pentru diagnoză și unul pentru accesul în mașină.</span
+              >
+            </p>
+          </li>
+          <li>
+            <small>12 / 2026</small>
+            <h3>HACKSTAGE</h3>
+            <p>
+              <span
+                data-en="I took part in the Live &amp; Festivals challenge with Constellation."
+                >Am participat cu Constellation la provocarea Live &amp;
+                Festivals.</span
+              >
+            </p>
+          </li>
+          <li id="acum">
+            <small><span data-en="In progress">În lucru</span></small>
+            <h3>Promptera Hub</h3>
+            <p>
+              <span
+                data-en="I founded Promptera Hub. I’m now working on apps and automation for businesses."
+                >Am fondat Promptera Hub. Acum lucrez la aplicații și
+                automatizări pentru companii.</span
+              >
+            </p>
+          </li>
+        </ol>
+      </section>
       <section class="wrap" id="linkuri">
-        <h2>Hai să vorbim<span>.</span></h2>
+        <h2><span data-en="Let’s talk">Hai să vorbim</span><span>.</span></h2>
+        <div class="primary">
+          <a href="mailto:creesteem@gmail.com" id="mail"
+            >creesteem@gmail.com ↗</a
+          ><a href="https://github.com/CreesteeM">GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/cristian-mihailescu-b494a2270/"
+            >LinkedIn ↗</a
+          ><a
+            class="pill gold"
+            download=""
+            href="assets/Cristian-Mihailescu.vcf"
+            ><span data-en="Save contact">Salvează contactul</span> ↓</a
+          >
+        </div>
         <nav class="list">
           <a
             class="link"
             href="https://instagram.com/creestee_"
-            target="_blank"
             rel="noopener"
+            target="_blank"
           >
             <svg viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r=".6" />
+              <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r=".6"></circle>
             </svg>
             <span class="name">Instagram</span
-            ><span class="handle" data-s>@creestee_</span
+            ><span class="handle" data-s="">@creestee_</span
             ><span class="arr">→</span></a
           >
           <a
             class="link"
             href="https://www.facebook.com/cristian.mihailescu2"
-            target="_blank"
             rel="noopener"
+            target="_blank"
           >
             <svg viewBox="0 0 24 24">
               <path
                 d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"
-              />
+              ></path>
             </svg>
             <span class="name">Facebook</span
-            ><span class="handle" data-s>cristian.mihailescu2</span
+            ><span class="handle" data-s="">cristian.mihailescu2</span
             ><span class="arr">→</span></a
           >
           <a
             class="link"
             href="https://revolut.me/creestee"
-            target="_blank"
             rel="noopener"
+            target="_blank"
           >
             <svg viewBox="0 0 24 24">
-              <path d="M7 21V3h6a5 5 0 0 1 0 10H7" />
-              <path d="M12.5 13 18 21" />
+              <path d="M7 21V3h6a5 5 0 0 1 0 10H7"></path>
+              <path d="M12.5 13 18 21"></path>
             </svg>
             <span class="name">Revolut</span
-            ><span class="handle" data-s>revolut.me/creestee</span
-            ><span class="arr">→</span></a
-          >
-          <a
-            class="link"
-            id="mail"
-            href="mailto:creesteem@gmail.com"
-            data-u="creesteem"
-            data-d="gmail.com"
-          >
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="14" rx="3" />
-              <path d="m4 7 8 6 8-6" />
-            </svg>
-            <span class="name">Email</span
-            ><span class="handle" data-s>creesteem@gmail.com</span
+            ><span class="handle" data-s="">revolut.me/creestee</span
             ><span class="arr">→</span></a
           >
         </nav>
@@ -258,34 +586,41 @@
     </main>
     <footer class="wrap">
       <span>© <span id="yr">2026</span> Cristian Mihailescu</span
-      ><a href="#">Înapoi sus ↑</a>
+      ><a data-en="Back to top ↑" href="#">Înapoi sus ↑</a>
     </footer>
-    <dialog id="demo" aria-label="Demo Constellation pe simulator">
+    <dialog
+      aria-label="Demo Constellation pe simulator"
+      data-label="Constellation simulator demo"
+      id="demo"
+    >
       <div>
-        <button aria-label="Închide">×</button
+        <button aria-label="Închide" data-label="Close">×</button
         ><video
-          controls
-          playsinline
-          preload="none"
+          controls=""
+          playsinline=""
           poster="assets/map-demo.webp"
+          preload="none"
           src="assets/demo-constellation.mp4"
         ></video>
       </div>
     </dialog>
-    <dialog id="term" aria-label="Terminal">
+    <dialog aria-label="Terminal" id="term">
       <div>
-        <button aria-label="Închide">×</button>
+        <button aria-label="Închide" data-label="Close">×</button>
         <div id="tout">
           <div>~/creestee</div>
-          <div>Scrie help pentru lista de comenzi.</div>
+          <div data-en="Type help for commands.">
+            Scrie help pentru lista de comenzi.
+          </div>
         </div>
         <label
           >$
           <input
-            id="tin"
             aria-label="Comandă"
             autocapitalize="off"
             autocomplete="off"
+            data-label="Command"
+            id="tin"
             spellcheck="false"
         /></label>
       </div>
