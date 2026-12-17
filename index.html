@@ -1,889 +1,323 @@
 <!doctype html>
 <html lang="ro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cristian Mihailescu — creestee</title>
-<meta name="description" content="Cristian Mihailescu — pasionat de IT. Instagram, TikTok, Snapchat, Facebook, Revolut.">
-<meta property="og:title" content="Cristian Mihailescu">
-<meta property="og:description" content="Pasionat de IT. Toate linkurile mele, într-un singur loc.">
-<meta property="og:url" content="https://creestee.ro">
-<meta name="theme-color" content="#0e0e10">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e0e10'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='600' text-anchor='middle' fill='%23d6b273'>CM</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=JetBrains+Mono:wght@400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0e0e10;
-    --fg: #ecebe6;
-    --dim: #8a8983;
-    --line: rgba(236,235,230,.12);
-    --gold: #d6b273;
-    --ease: cubic-bezier(.2,.8,.2,1);
-    --pad: clamp(16px, 4vw, 48px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg); overflow-x: clip; }
-  body {
-    color: var(--fg); background: var(--bg);
-    font-family: "Inter Tight", system-ui, sans-serif; font-weight: 400;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-  .grain {
-    position: fixed; inset: -50%; z-index: 30; pointer-events: none; opacity: .05;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation: grain .9s steps(5) infinite;
-  }
-  @keyframes grain { to { transform: translate(-8%, 6%); } }
-
-  /* ---------- header ---------- */
-  header {
-    position: fixed; z-index: 20; top: 0; left: 0; right: 0; padding: 18px var(--pad);
-    display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px;
-    background: linear-gradient(to bottom, rgba(14,14,16,.92) 40%, transparent);
-  }
-  header .mono { color: var(--fg); }
-  header nav { display: flex; gap: 20px; }
-  header nav a:hover { color: var(--gold); }
-  @media (max-width: 480px) { #clock { display: none; } header nav { gap: 14px; } }
-
-  /* ---------- scroll story ---------- */
-  .story { position: relative; height: 420vh; }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .frame {
-    --p: 0; /* 0..1 expansion, set by JS */
-    position: absolute; inset: 0; overflow: hidden;
-    clip-path: inset(calc((1 - var(--p)) * 14vh) calc((1 - var(--p)) * 18vw) round calc((1 - var(--p)) * 28px));
-    background: var(--bg);
-  }
-  @media (max-width: 820px) { .frame { clip-path: inset(calc((1 - var(--p)) * 12vh) calc((1 - var(--p)) * 16px) round calc((1 - var(--p)) * 24px)); } }
-  .frame > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .media { transform: scale(calc(1.15 - var(--k, 0) * .15)); }
-  .mesh {
-    background:
-      radial-gradient(60% 50% at calc(30% + var(--k, 0) * 40%) 40%, rgba(214,178,115,.35), transparent 70%),
-      radial-gradient(50% 50% at 75% calc(70% - var(--k, 0) * 30%), rgba(90,110,160,.35), transparent 70%),
-      #141417;
-  }
-  .frame video { opacity: 0; transition: opacity 1s; }
-  .frame video.on { opacity: var(--vo, 1); }
-  .frame > img, .frame > .mesh { opacity: var(--vo, 1); }
-  .frame.dusting video { transition: none; }
-  .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,12,.8), rgba(10,10,12,0) 50%); }
-
-  .beat {
-    position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 14vh;
-    opacity: var(--o, 0); translate: 0 calc((1 - var(--o, 0)) * 30px);
-    pointer-events: none; will-change: opacity, translate;
-  }
-  .beat .mono { color: var(--gold); margin-bottom: 14px; display: block; }
-  .beat h1, .beat h2 { font-size: clamp(40px, 8vw, 112px); font-weight: 600; line-height: .95; letter-spacing: -.045em; max-width: 14ch; }
-  .beat em { font-style: normal; font-weight: 300; color: var(--gold); }
-  .progress { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 6vh; height: 1px; background: var(--line); }
-  .progress i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(var(--s, 0)); }
-  .hint { position: absolute; z-index: 3; right: var(--pad); bottom: calc(6vh + 14px); opacity: calc(1 - var(--s, 0) * 8); }
-  .hint::after { content: " ↓"; display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { translate: 0 4px; } }
-
-  /* ---------- terminal HUD (typed by scroll) ---------- */
-  .term {
-    position: absolute; z-index: 3; top: 84px; right: var(--pad); width: min(340px, calc(100% - 2 * var(--pad)));
-    font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.7;
-    background: rgba(14,14,16,.82);
-    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px;
-    animation: termIn 1s .8s var(--ease) both;
-  }
-  @keyframes termIn { from { opacity: 0; translate: 0 -10px; } }
-  .term .bar { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
-  .term .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-  .term .bar span { margin-left: auto; font-size: 10px; color: var(--dim); }
-  .term .ln { white-space: pre; overflow: hidden; }
-  .term .ln:empty { display: none; }
-  .term-out { max-height: 40vh; overflow-y: auto; scrollbar-width: none; }
-  .term-out::-webkit-scrollbar { display: none; }
-  .term.cleared .sl { display: none; }
-  .term:focus-within .ln.cur::after { display: none; }
-  .term .ul { white-space: pre-wrap; }
-  .term .ul a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-  .term .ul.err { color: #ff8a7a; }
-  .prompt { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); cursor: text; }
-  .prompt span { color: var(--gold); }
-  .prompt input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; caret-color: var(--gold); }
-  .prompt input::placeholder { color: var(--dim); opacity: .7; }
-  .term .c::before { content: "$ "; color: var(--gold); }
-  .term .o { color: var(--dim); }
-  .term .ln.cur::after { content: ""; display: inline-block; width: 7px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--gold); animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (max-width: 820px) {
-    .term { top: 60px; left: var(--pad); right: auto; width: auto; min-width: 230px; font-size: 10.5px; padding: 9px 12px 10px; }
-    .term .sl:not(.act), .term.used .sl { display: none; }
-    .term-out { max-height: 24vh; }
-    .prompt input { font-size: 16px; } /* ≥16px stops iOS zooming on focus */
-  }
-
-  /* ---------- sections ---------- */
-  section.block { max-width: 1120px; margin: 0 auto; padding: 18vh var(--pad) 10vh; }
-  .label { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 48px; }
-
-  /* about as a git diff: who I was → who I am */
-  .diff { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: clamp(22px, 4vw, 52px); line-height: 1.15; letter-spacing: -.03em; }
-  .diff-head, .diff-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; background: rgba(236,235,230,.03); }
-  .diff-head { border-bottom: 1px solid var(--line); }
-  .diff-foot { border-top: 1px solid var(--line); }
-  .diff-foot .plus { color: var(--gold); } .diff-foot .minus { color: #d98c84; }
-  .diff-body { padding: 10px 0; }
-  .diff p { display: grid; grid-template-columns: 60px 32px 1fr; align-items: baseline; padding: .14em 18px .14em 0; }
-  .diff p i { font: 11px "JetBrains Mono", monospace; color: var(--dim); text-align: right; padding-right: 16px; opacity: .6; }
-  .diff p b { font-weight: 300; }
-  .diff p span { position: relative; justify-self: start; }
-  .diff .del { color: #d98c84; background: rgba(255,110,100,.06); opacity: calc(var(--a, 0) * (1 - var(--st, 0) * .45)); translate: calc((1 - var(--a, 0)) * -24px) 0; }
-  .diff .del span::after { content: ""; position: absolute; left: -.05em; right: -.05em; top: 56%; height: .06em; min-height: 2px; background: currentColor; transform: scaleX(var(--st, 0)); transform-origin: left; }
-  .diff .add { background: rgba(214,178,115,.08); opacity: var(--a, 0); margin-bottom: .45em; }
-  .diff .add b { color: var(--gold); }
-  .diff .add.typing span::after { content: ""; position: absolute; right: -.12em; top: .12em; bottom: .12em; width: .07em; min-width: 2px; background: var(--gold); }
-  @media (max-width: 820px) { .diff p { grid-template-columns: 34px 22px 1fr; } .diff p i { padding-right: 8px; } }
-
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 12vh; background: var(--line); border: 1px solid var(--line); }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-  .cell {
-    position: relative; background: var(--bg); padding: 32px 28px 36px; min-height: 220px; overflow: hidden;
-    opacity: 0; translate: 0 30px; transition: opacity 1s var(--ease), translate 1s var(--ease); transition-delay: var(--d, 0s);
-  }
-  .cell.in { opacity: 1; translate: 0 0; }
-  .cell::before { /* spotlight */
-    content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none;
-    background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(214,178,115,.12), transparent 60%);
-  }
-  .cell:hover::before { opacity: 1; }
-  .cell .n { color: var(--gold); }
-  .cell h3 { margin-top: 40px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
-  .cell p { margin-top: 10px; color: var(--dim); line-height: 1.5; max-width: 32ch; }
-
-  .ticker { margin-top: 10vh; overflow: hidden; border-block: 1px solid var(--line); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-  .ticker div { display: flex; gap: 48px; width: max-content; padding: 18px 0; animation: tick 40s linear infinite; }
-  .ticker span { font-size: clamp(22px, 3vw, 36px); font-weight: 300; color: var(--dim); white-space: nowrap; letter-spacing: -.02em; }
-  .ticker span:nth-child(3n) { color: var(--fg); }
-  @keyframes tick { to { transform: translateX(-50%); } }
-
-  /* ---------- projects: pinned horizontal gallery (desktop), swipe (mobile) ---------- */
-  .projects { position: relative; }
-  .proj-head { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
-  .proj-head h2 { font-size: clamp(36px, 6vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: .95; }
-  .proj-head h2 em { font-style: normal; font-weight: 300; color: var(--gold); }
-  .track { display: flex; gap: 28px; padding: 0 var(--pad); }
-  .card {
-    position: relative; flex: 0 0 min(540px, 84vw); height: min(600px, 62svh); display: flex; flex-direction: column;
-    background: #141417; border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
-    transition: border-color .4s, translate .5s var(--ease);
-  }
-  .card:hover { border-color: rgba(214,178,115,.35); translate: 0 -6px; }
-  .card-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px 0; }
-  .badge { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
-  .badge.live { color: #5ee08a; border-color: rgba(94,224,138,.35); }
-  .badge.live::before { content: "● "; }
-  .card-vis { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 18px; overflow: hidden; }
-  .card-vis::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 60%, var(--glow, rgba(214,178,115,.14)), transparent 70%); }
-  .phone {
-    position: relative; height: 100%; aspect-ratio: 1206 / 2622; border-radius: 9% / 4.2%; overflow: hidden;
-    border: 5px solid #26262b; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); background: #000;
-    rotate: var(--rot, -4deg); transition: rotate .6s var(--ease), scale .6s var(--ease);
-  }
-  .card:hover .phone { rotate: 0deg; scale: 1.04; }
-  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .card-txt { padding: 0 22px 22px; }
-  .card-txt h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -.03em; display: flex; align-items: center; gap: 10px; }
-  .card-txt h3 a { color: var(--gold); font-size: .6em; font-weight: 400; transition: translate .3s var(--ease); }
-  .card-txt h3 a:hover { translate: 3px -3px; }
-  .card-txt p { margin-top: 8px; color: var(--dim); line-height: 1.5; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .tags span { font: 10px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); padding: 5px 9px; border-radius: 6px; background: rgba(236,235,230,.06); }
-  /* smart home illustration */
-  .home-svg { width: min(100%, 360px); height: auto; overflow: visible; }
-  .home-svg .wire { stroke: rgba(214,178,115,.45); stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
-  .home-svg .node { fill: #1c1c21; stroke: rgba(236,235,230,.25); }
-  .home-svg .dot { fill: var(--gold); animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .home-svg text { font: 9px "JetBrains Mono", monospace; fill: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
-  .home-svg .hub { fill: rgba(214,178,115,.12); stroke: var(--gold); }
-  @keyframes flow { to { stroke-dashoffset: -20; } }
-  @keyframes pulse { 50% { scale: 1.6; opacity: .5; } }
-  /* "you are here" card */
-  .here { position: relative; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
-  .here img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(.55) sepia(.5); }
-  .here::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(14,14,16,.5) 3px 4px); }
-  .here span { position: absolute; z-index: 1; left: 16px; bottom: 14px; color: var(--gold); }
-  .here span::after { content: "_"; animation: blink 1s steps(1) infinite; }
-  .proj-progress { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); display: flex; align-items: center; gap: 14px; }
-  .proj-progress div { flex: 1; height: 1px; background: var(--line); position: relative; }
-  .proj-progress i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(var(--pp, 0)); }
-  @media (min-width: 821px) {
-    .projects { height: 360vh; }
-    .proj-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding-top: 56px; overflow: hidden; }
-    .track { width: max-content; transform: translateX(var(--tx, 0px)); will-change: transform; }
-  }
-  @media (max-width: 820px) {
-    .projects { padding-top: 14vh; }
-    .proj-stage { display: flex; flex-direction: column; gap: 28px; }
-    .track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
-    .track::-webkit-scrollbar { display: none; }
-    .card { scroll-snap-align: center; height: 560px; }
-  }
-  /* clients */
-  .clients { max-width: 1120px; margin: 0 auto; padding: 12vh var(--pad) 0; }
-  .client { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid var(--line); }
-  .client:first-of-type { border-top: 1px solid var(--line); }
-  .client h4 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 400; letter-spacing: -.02em; }
-  .client p { grid-column: 1; color: var(--dim); font-size: 15px; }
-  .client .meta { grid-row: 1 / 3; grid-column: 2; align-self: center; text-align: right; }
-  .client a.meta { color: var(--gold); }
-  .client a.meta:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-  /* ---------- links ---------- */
-  .links-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
-  .links-head { font-size: clamp(36px, 6vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: .95; }
-  /* key fob: the links "unlock" when you reach them */
-  .fob {
-    position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px;
-    border-radius: 99px; border: 1px solid var(--line); background: rgba(236,235,230,.03); color: var(--fg);
-    font: inherit; cursor: pointer; transition: border-color .5s, background .5s, scale .15s;
-  }
-  .fob:active { scale: .95; }
-  .fob svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transition: color .5s; }
-  .fob .shackle { transform-origin: 32px 21px; transition: transform .7s cubic-bezier(.3,1.7,.5,1); }
-  .fob.open { border-color: rgba(214,178,115,.5); background: rgba(214,178,115,.08); }
-  .fob.open svg { color: var(--gold); }
-  .fob.open .shackle { transform: translateY(-5px) rotate(30deg); }
-  .fob .wave { position: absolute; left: 27px; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; pointer-events: none; }
-  .fob.beep .wave { animation: wave 1.1s var(--ease) forwards; }
-  .fob.beep .wave + .wave { animation-delay: .22s; }
-  @keyframes wave { from { opacity: .9; scale: .5; } to { opacity: 0; scale: 3.2; } }
-  .list .link { transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: var(--ld, 0s); }
-  .list.locked .link { opacity: .35; }
-  .list.locked .link .name { color: var(--dim); }
-  .list.hidden .link { opacity: 0; translate: -28px 0; }
-  .links-head em { font-style: normal; font-weight: 300; color: var(--gold); }
-  .list { border-top: 1px solid var(--line); }
-  .link {
-    position: relative; display: grid; grid-template-columns: 28px 1fr auto 20px; align-items: center; gap: 16px;
-    padding: 24px 4px; border-bottom: 1px solid var(--line); overflow: hidden; isolation: isolate;
-  }
-  .link::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(214,178,115,.12), transparent 80%);
-    transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
-  }
-  .link:hover::before, .link:focus-visible::before { transform: scaleX(1); }
-  .link:focus-visible { outline: none; }
-  .link svg { width: 20px; height: 20px; fill: none; stroke: var(--dim); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
-  .link .name { font-size: clamp(22px, 3vw, 34px); letter-spacing: -.02em; transition: translate .5s var(--ease), color .3s; }
-  .link .handle { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); transition: color .3s; }
-  .link .arr { color: var(--dim); transition: rotate .5s var(--ease), color .3s; }
-  .link:hover .name, .link:focus-visible .name { translate: 10px 0; color: #fff; }
-  .link:hover svg { stroke: var(--gold); }
-  .link:hover .arr, .link:focus-visible .arr { color: var(--gold); rotate: -45deg; }
-  .link:hover .handle { color: var(--fg); }
-  @media (max-width: 480px) { .link .handle { display: none; } .link { padding: 20px 4px; } }
-
-  .sign { max-width: 1120px; margin: 0 auto; padding: 14vh var(--pad) 0; text-align: center; }
-  .sign svg { width: min(100%, 560px); height: auto; overflow: visible; }
-  .sign text { font-family: "Mrs Saint Delafield", cursive; font-size: 170px; fill: var(--gold); fill-opacity: 0; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 1500; stroke-dashoffset: 1500; }
-  .sign.in text { animation: sign 3.4s var(--ease) forwards; }
-  @keyframes sign { 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; } }
-  .sign p { margin-top: 4px; }
-  footer { max-width: 1120px; margin: 0 auto; padding: 8vh var(--pad) 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .cell { opacity: 1; translate: none; }
-    .diff .del, .diff .add { opacity: 1; translate: none; }
-    .sign text { fill-opacity: 1; stroke-dashoffset: 0; }
-  }
-</style>
-</head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header>
-    <a class="mono" href="#">CM — creestee</a>
-    <nav class="mono"><a href="#despre">Despre</a><a href="#proiecte">Proiecte</a><a href="#linkuri">Linkuri</a><span id="clock"></span></nav>
-  </header>
-
-  <!-- scroll-driven video story -->
-  <div class="story" id="story">
-    <div class="stage">
-      <div class="frame" id="frame">
-        <div class="media mesh" aria-hidden="true"></div>
-        <img class="media" src="assets/me.jpg" alt="" onerror="this.remove()">
-        <video class="media" muted playsinline autoplay preload="auto" aria-hidden="true" src="assets/me.mp4"></video>
-        <canvas class="media" id="ascii" aria-hidden="true"></canvas>
-        <canvas class="media" id="dust" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="term" id="term">
-        <div class="bar"><i></i><i></i><i></i><span>~/creestee</span></div>
-        <div class="term-out" id="tout">
-          <div class="ln sl c" data-t="-1">whoami</div><div class="ln sl o" data-t="-1">cristian mihailescu</div>
-          <div class="ln sl c" data-t=".24">cat pasiuni.txt</div><div class="ln sl o" data-t=".29">it · ai · car coding</div>
-          <div class="ln sl c" data-t=".49">./build --fix-bugs</div><div class="ln sl o" data-t=".54">✓ compilat în 0.42s</div>
-          <div class="ln sl c" data-t=".74">open socials</div><div class="ln sl o" data-t=".79">6 linkuri găsite ↓</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Cristian Mihailescu — Dezvoltator software și fondator Promptera Hub
+    </title>
+    <meta
+      name="description"
+      content="Proiectele lui Cristian Mihailescu, fondator Promptera Hub. Constellation la HACKSTAGE, aplicații iOS, automatizări și software pentru mașini hibride."
+    />
+    <meta property="og:title" content="Cristian Mihailescu — creestee" />
+    <meta
+      property="og:description"
+      content="Dezvoltator software și fondator Promptera Hub. Descoperă Constellation, prototipul iOS cu care am participat la HACKSTAGE."
+    />
+    <meta property="og:image" content="https://creestee.ro/assets/me.jpg" />
+    <meta property="og:url" content="https://creestee.ro/" />
+    <meta name="theme-color" content="#101011" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e0e10'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='600' text-anchor='middle' fill='%23d6b273'>CM</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="#">creestee<span>.</span></a>
+      <nav>
+        <a href="#proiecte">Proiecte</a><a href="#despre">Despre</a>
+        <button
+          class="terminal"
+          data-dialog="term"
+          aria-label="Deschide terminalul"
+        >
+          &gt;_
+        </button>
+        <a class="pill" href="#linkuri">Contact <span>↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="portrait">
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="assets/me.jpg"
+            src="assets/me.mp4"
+            aria-label="Cristian la birou"
+          ></video>
         </div>
-        <label class="prompt"><span>$</span><input id="tin" aria-label="Terminal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="scrie help"></label>
-      </div>
-
-      <div class="beat" data-from="0" data-to=".22"><span class="mono">@creestee</span><h1>Salut, sunt <em>Cristian.</em></h1></div>
-      <div class="beat" data-from=".25" data-to=".47"><span class="mono">01 — Pasiune</span><h2>Pasionat de IT <em>de când mă știu.</em></h2></div>
-      <div class="beat" data-from=".50" data-to=".72"><span class="mono">02 — Mod de lucru</span><h2>Construiesc, testez, <em>stric, repar.</em></h2></div>
-      <div class="beat" data-from=".75" data-to="1.1"><span class="mono">03 — Online</span><h2>Și împart totul <em>pe internet.</em></h2></div>
-
-      <div class="progress"><i></i></div>
-      <span class="hint mono">Scroll</span>
-    </div>
-  </div>
-
-  <!-- about -->
-  <section class="block" id="despre">
-    <div class="label mono"><span>Despre mine</span><span>(01)</span></div>
-    <div class="diff" id="diff">
-      <div class="diff-head mono"><span>diff --git a/cristian b/cristian</span><span>@@ 2022 → 2026 @@</span></div>
-      <div class="diff-body">
-        <p class="del"><i>1</i><b>−</b><span>folosesc tehnologia</span></p>
-        <p class="add"><i>1</i><b>+</b><span>o construiesc</span></p>
-        <p class="del"><i>2</i><b>−</b><span>mă uit cum funcționează</span></p>
-        <p class="add"><i>2</i><b>+</b><span>înțeleg de ce funcționează</span></p>
-        <p class="del"><i>3</i><b>−</b><span>conduc mașina</span></p>
-        <p class="add"><i>3</i><b>+</b><span>îi scriu codul</span></p>
-        <p class="del"><i>4</i><b>−</b><span>repet aceeași treabă</span></p>
-        <p class="add"><i>4</i><b>+</b><span>o automatizez</span></p>
-        <p class="del"><i>5</i><b>−</b><span>„merge și așa”</span></p>
-        <p class="add"><i>5</i><b>+</b><span>merge. și e făcut bine.</span></p>
-      </div>
-      <div class="diff-foot mono"><span>cristian.md</span><span><span class="plus">+5</span> <span class="minus">−5</span></span></div>
-    </div>
-
-    <div class="grid">
-      <div class="cell" style="--d:0s"><span class="mono n">01</span><h3>Software</h3><p>Aplicații, scripturi și site-uri. Îmi place să construiesc de la zero și să văd ideea prinzând viață.</p></div>
-      <div class="cell" style="--d:.1s"><span class="mono n">02</span><h3>Smart home</h3><p>Case inteligente cu Home Assistant: integrez orice dispozitiv, indiferent de brand, și îl fac să lucreze singur. Dacă repet ceva de două ori, îl automatizez.</p></div>
-      <div class="cell" style="--d:.2s"><span class="mono n">03</span><h3>AI &amp; gadgeturi</h3><p>Testez tot ce apare nou — de la inteligență artificială la hardware — și povestesc ce merită.</p></div>
-      <div class="cell" style="--d:.3s"><span class="mono n">04</span><h3>Car coding</h3><p>Cod pentru mașini: diagnoză, configurări și proiecte proprii — de la sisteme pentru hibride la descuiere din cod.</p></div>
-    </div>
-
-    <div class="ticker" aria-hidden="true"><div>
-      <span>Programare</span><span>·</span><span>Inteligență artificială</span><span>·</span><span>Home Assistant</span><span>·</span><span>Aplicații mobile</span><span>·</span><span>Car coding</span><span>·</span><span>Hardware</span><span>·</span><span>Web</span><span>·</span>
-      <span>Programare</span><span>·</span><span>Inteligență artificială</span><span>·</span><span>Home Assistant</span><span>·</span><span>Aplicații mobile</span><span>·</span><span>Car coding</span><span>·</span><span>Hardware</span><span>·</span><span>Web</span><span>·</span>
-    </div></div>
-  </section>
-
-  <!-- projects -->
-  <section class="projects" id="proiecte">
-    <div class="proj-stage" id="projStage">
-      <div class="proj-head">
-        <div class="label mono"><span>Proiecte</span><span>(04)</span></div>
-        <h2>Lucruri pe care <em>le-am construit.</em></h2>
-      </div>
-      <div class="track" id="track">
-        <article class="card" style="--glow: rgba(60,170,200,.2)">
-          <div class="card-top mono"><span>01</span><span class="badge live">Live</span></div>
-          <div class="card-vis"><div class="phone"><img src="assets/hyto.jpg" alt="Ecranul principal Hyto: viteză, flux de energie și baterie" loading="lazy"></div></div>
-          <div class="card-txt">
-            <h3>Hyto <a href="https://hyto.cristi.app" target="_blank" rel="noopener" aria-label="Site Hyto">↗</a></h3>
-            <p>Telemetrie pentru Toyota și Lexus hibride, direct pe iPhone: bateria de înaltă tensiune, motoarele electrice, frâna regenerativă, plus un test ghidat al bateriei și coduri de eroare explicate în română.</p>
-            <div class="tags"><span>Swift</span><span>SwiftUI</span><span>Bluetooth LE</span><span>OBD · CAN</span></div>
+        <div class="wrap intro">
+          <div class="eyebrow">Dezvoltator software</div>
+          <h1>Cristian<br />Mihailescu<span>.</span></h1>
+          <p>
+            Fondator <a href="#despre">Promptera Hub</a>. Construiesc aplicații
+            iOS, platforme web și automatizări pentru companii.
+          </p>
+          <div class="actions">
+            <a class="pill gold" href="#proiecte"
+              >Vezi proiectele <span>↓</span></a
+            >
+            <a class="inline" href="mailto:creesteem@gmail.com"
+              >Scrie-mi <span>↗</span></a
+            >
+          </div>
+          <div class="signature" aria-hidden="true">Cristian</div>
+        </div>
+      </section>
+      <section class="wrap" id="proiecte">
+        <h2>Proiecte selectate<span>.</span></h2>
+        <article class="feature">
+          <div class="copy">
+            <div class="eyebrow">
+              HACKSTAGE &nbsp; / &nbsp; Live &amp; Festivals
+            </div>
+            <h3>Constellation</h3>
+            <p>
+              La un festival, cum îți găsești prietenii când cade rețeaua? Am
+              participat la HACKSTAGE cu un prototip iOS care folosește
+              Bluetooth pentru a trimite mesaje și locații între telefoanele din
+              apropiere.
+            </p>
+            <p>
+              Pe hartă, fiecare prieten e o stea. Pe un iPhone compatibil,
+              atingi steaua ca să vezi în ce direcție să mergi și câți metri mai
+              ai până la prietenul tău.
+            </p>
+            <div class="actions">
+              <button class="pill" data-dialog="demo">
+                <svg
+                  width="12"
+                  height="14"
+                  viewBox="0 0 12 14"
+                  aria-hidden="true"
+                >
+                  <path fill="currentColor" d="M1 1L11 7 1 13Z" /></svg
+                >Vezi demo
+              </button>
+              <a
+                class="inline"
+                href="https://github.com/CreesteeM/Constellation"
+                >GitHub <span>↗</span></a
+              >
+            </div>
+          </div>
+          <div class="phones">
+            <img
+              src="assets/finder-demo.webp"
+              alt="Ghidare către Mihai, aflat la 8,2 metri"
+            /><img
+              src="assets/map-demo.webp"
+              alt="Harta grupului pe terenul festivalului"
+            />
           </div>
         </article>
-        <article class="card" style="--rot: 4deg">
-          <div class="card-top mono"><span>02</span><span class="badge">Personal</span></div>
-          <div class="card-vis"><div class="phone"><img src="assets/chr-key.jpg" alt="Aplicația C-HR Key: încuie, descuie și Mod Tesla" loading="lazy"></div></div>
-          <div class="card-txt">
+        <div class="pair">
+          <article>
+            <div class="screen">
+              <img loading="lazy" src="assets/hyto.jpg" alt="Telemetrie Hyto" />
+            </div>
+            <h3>
+              <a href="https://hyto.cristi.app">Hyto <span>↗</span></a>
+            </h3>
+            <p>
+              Urmăresc pe iPhone cum circulă energia în mașinile hibride Toyota
+              și Lexus. Prin conexiunea OBD pot testa bateria și citi
+              explicațiile codurilor de eroare în română.
+            </p>
+          </article>
+          <article>
+            <div class="screen">
+              <img
+                loading="lazy"
+                src="assets/chr-key.jpg"
+                alt="Comenzile din C-HR Key"
+              />
+            </div>
             <h3>C-HR Key</h3>
-            <p>Telefonul devine cheia mașinii: încuie și descuie prin Bluetooth, iar în „Mod Tesla” mașina se descuie singură când mă apropii. Widget pe ecranul principal, semnal și baterie 12 V.</p>
-            <div class="tags"><span>Swift</span><span>Bluetooth LE</span><span>Widgets</span><span>App Intents</span></div>
-          </div>
+            <p>
+              Mi-am transformat telefonul în cheia mașinii. Aplicația descuie
+              mașina prin Bluetooth când mă apropii și îmi arată tensiunea
+              bateriei de 12 V.
+            </p>
+          </article>
+        </div>
+        <article class="row">
+          <h3>Smart Home</h3>
+          <p>
+            Controlez local luminile, climatizarea și încuietorile din casă prin
+            Home Assistant.
+          </p>
+          <small>Home Assistant</small>
         </article>
-        <article class="card" style="--glow: rgba(120,200,140,.14)">
-          <div class="card-top mono"><span>03</span><span class="badge">Acasă</span></div>
-          <div class="card-vis">
-            <svg class="home-svg" viewBox="0 0 320 260" aria-hidden="true">
-              <path d="M40 120 160 30l120 90v110H40z" fill="none" stroke="rgba(236,235,230,.18)" stroke-width="1.5"/>
-              <g fill="none" stroke-width="1.2">
-                <path class="wire" d="M160 150 85 95"/><path class="wire" d="M160 150 235 95"/>
-                <path class="wire" d="M160 150 75 195"/><path class="wire" d="M160 150 245 195"/><path class="wire" d="M160 150 160 70"/>
-              </g>
-              <circle class="hub" cx="160" cy="150" r="26"/><text x="160" y="153" text-anchor="middle" style="fill:var(--gold)">HA</text>
-              <g><circle class="node" cx="85" cy="95" r="14"/><circle class="dot" cx="85" cy="95" r="3"/><text x="85" y="122" text-anchor="middle">lumini</text></g>
-              <g><circle class="node" cx="235" cy="95" r="14"/><circle class="dot" cx="235" cy="95" r="3" style="animation-delay:-.6s"/><text x="235" y="122" text-anchor="middle">climă</text></g>
-              <g><circle class="node" cx="75" cy="195" r="14"/><circle class="dot" cx="75" cy="195" r="3" style="animation-delay:-1.2s"/><text x="75" y="222" text-anchor="middle">senzori</text></g>
-              <g><circle class="node" cx="245" cy="195" r="14"/><circle class="dot" cx="245" cy="195" r="3" style="animation-delay:-1.8s"/><text x="245" y="222" text-anchor="middle">camere</text></g>
-              <g><circle class="node" cx="160" cy="70" r="14"/><circle class="dot" cx="160" cy="70" r="3" style="animation-delay:-.3s"/><text x="160" y="50" text-anchor="middle">încuietori</text></g>
+        <article class="row">
+          <h3>MASIV</h3>
+          <p>
+            Site pentru un producător de mese din lemn masiv, cu un configurator
+            3D în timp real.
+          </p>
+          <small>React · Three.js</small>
+        </article>
+        <article class="row">
+          <h3>
+            <a href="https://playkid.ro">PlayKid <span>↗</span></a>
+          </h3>
+          <p>
+            Magazin online pentru locuri de joacă din lemn fabricate în România.
+          </p>
+          <small>Comerț online</small>
+        </article>
+      </section>
+      <section class="wrap" id="despre">
+        <div>
+          <div class="eyebrow">Despre mine</div>
+          <h2>Fondator<br />Promptera Hub<span>.</span></h2>
+          <p>
+            Am fondat Promptera Hub pentru a ajuta companiile să simplifice
+            munca de zi cu zi. Dezvoltăm aplicații, automatizăm procese și
+            administrăm infrastructura IT.
+          </p>
+          <p>
+            În timpul liber, scriu cod pentru dispozitivele pe care le folosesc
+            zilnic, de la senzorii din casă până la mașina pe care o conduc.
+          </p>
+        </div>
+        <div class="logo">
+          <img src="assets/promptera.svg" alt="Promptera Hub" />
+        </div>
+      </section>
+      <section class="wrap" id="linkuri">
+        <h2>Hai să vorbim<span>.</span></h2>
+        <nav class="list">
+          <a
+            class="link"
+            href="https://instagram.com/creestee_"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".6" />
             </svg>
-          </div>
-          <div class="card-txt">
-            <h3>Smart Home</h3>
-            <p>Integrez orice dispozitiv, indiferent de brand — lumini, climă, senzori, camere, încuietori — într-un singur sistem care rulează local și se automatizează singur.</p>
-            <div class="tags"><span>Home Assistant</span><span>Automatizări</span><span>YAML</span><span>Integrări custom</span></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top mono"><span>04</span><span class="badge">Ești aici</span></div>
-          <div class="card-vis"><div class="here"><img src="assets/me.jpg" alt="" loading="lazy"><span class="mono">creestee.ro</span></div></div>
-          <div class="card-txt">
-            <h3>creestee.ro</h3>
-            <p>Video controlat de scroll, ASCII randat în timp real, un terminal în care poți scrie și linkuri care se criptează. Fără framework-uri — un singur fișier.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span></div>
-          </div>
-        </article>
+            <span class="name">Instagram</span
+            ><span class="handle" data-s>@creestee_</span
+            ><span class="arr">→</span></a
+          >
+          <a
+            class="link"
+            href="https://tiktok.com/@cristiannmih"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+              <path d="M14 3c.5 2.8 2.5 4.6 5 4.8" />
+            </svg>
+            <span class="name">TikTok</span
+            ><span class="handle" data-s>@cristiannmih</span
+            ><span class="arr">→</span></a
+          >
+          <a
+            class="link"
+            href="https://www.snapchat.com/add/cristianmih"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 3c3 0 5 2.2 5 5.2v2.6l1.8-.4c.6 0 .8.8.2 1.1l-1.9 1c.6 1.9 2 3 3.4 3.4-.4.8-1.6 1-2.6 1.2-.3.6-.2 1.4-1 1.4-1.2 0-2-.8-4.9-.8s-3.7.8-4.9.8c-.8 0-.7-.8-1-1.4-1-.2-2.2-.4-2.6-1.2 1.4-.4 2.8-1.5 3.4-3.4l-1.9-1c-.6-.3-.4-1.1.2-1.1l1.8.4V8.2C7 5.2 9 3 12 3z"
+              />
+            </svg>
+            <span class="name">Snapchat</span
+            ><span class="handle" data-s>cristianmih</span
+            ><span class="arr">→</span></a
+          >
+          <a
+            class="link"
+            href="https://www.facebook.com/cristian.mihailescu2"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"
+              />
+            </svg>
+            <span class="name">Facebook</span
+            ><span class="handle" data-s>cristian.mihailescu2</span
+            ><span class="arr">→</span></a
+          >
+          <a
+            class="link"
+            href="https://revolut.me/creestee"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M7 21V3h6a5 5 0 0 1 0 10H7" />
+              <path d="M12.5 13 18 21" />
+            </svg>
+            <span class="name">Revolut</span
+            ><span class="handle" data-s>revolut.me/creestee</span
+            ><span class="arr">→</span></a
+          >
+          <a
+            class="link"
+            id="mail"
+            href="mailto:creesteem@gmail.com"
+            data-u="creesteem"
+            data-d="gmail.com"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <span class="name">Email</span
+            ><span class="handle" data-s>creesteem@gmail.com</span
+            ><span class="arr">→</span></a
+          >
+        </nav>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© <span id="yr">2026</span> Cristian Mihailescu</span
+      ><a href="#">Înapoi sus ↑</a>
+    </footer>
+    <dialog id="demo" aria-label="Demo Constellation pe simulator">
+      <div>
+        <button aria-label="Închide">×</button
+        ><video
+          controls
+          playsinline
+          preload="none"
+          poster="assets/map-demo.webp"
+          src="assets/demo-constellation.mp4"
+        ></video>
       </div>
-      <div class="proj-progress mono"><span id="projN">01</span><div><i id="projBar"></i></div><span>04</span></div>
-    </div>
-  </section>
-
-  <section class="clients" aria-labelledby="clientsTitle">
-    <div class="label mono"><span id="clientsTitle">Pentru clienți</span><span>(02)</span></div>
-    <div class="client"><h4>MASIV</h4><p>Site pentru mese din lemn masiv, cu configurator 3D în timp real.</p><span class="meta mono">React · Three.js</span></div>
-    <div class="client"><h4>PlayKid</h4><p>Magazin online pentru locuri de joacă din lemn, fabricate în România.</p><a class="meta mono" href="https://playkid.ro" target="_blank" rel="noopener">playkid.ro ↗</a></div>
-  </section>
-
-  <!-- links -->
-  <section class="block" id="linkuri">
-    <div class="label mono"><span>Unde mă găsești</span><span>(06)</span></div>
-    <div class="links-top">
-      <h2 class="links-head">Hai să ținem <em>legătura.</em></h2>
-      <button class="fob" id="fob" type="button" aria-label="Descuie linkurile">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path class="shackle" d="M16 21v-5a8 8 0 0 1 16 0v5"/><rect x="11" y="21" width="26" height="20" rx="5"/><path d="M24 29v4"/></svg>
-        <span class="mono fob-txt">blocat</span><i class="wave"></i><i class="wave"></i>
-      </button>
-    </div>
-    <nav class="list">
-      <a class="link" href="https://instagram.com/creestee_" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
-        <span class="name">Instagram</span><span class="handle" data-s>@creestee_</span><span class="arr">→</span></a>
-      <a class="link" href="https://tiktok.com/@cristiannmih" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.5 4.6 5 4.8"/></svg>
-        <span class="name">TikTok</span><span class="handle" data-s>@cristiannmih</span><span class="arr">→</span></a>
-      <a class="link" href="https://www.snapchat.com/add/cristianmih" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 3c3 0 5 2.2 5 5.2v2.6l1.8-.4c.6 0 .8.8.2 1.1l-1.9 1c.6 1.9 2 3 3.4 3.4-.4.8-1.6 1-2.6 1.2-.3.6-.2 1.4-1 1.4-1.2 0-2-.8-4.9-.8s-3.7.8-4.9.8c-.8 0-.7-.8-1-1.4-1-.2-2.2-.4-2.6-1.2 1.4-.4 2.8-1.5 3.4-3.4l-1.9-1c-.6-.3-.4-1.1.2-1.1l1.8.4V8.2C7 5.2 9 3 12 3z"/></svg>
-        <span class="name">Snapchat</span><span class="handle" data-s>cristianmih</span><span class="arr">→</span></a>
-      <a class="link" href="https://www.facebook.com/cristian.mihailescu2" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"/></svg>
-        <span class="name">Facebook</span><span class="handle" data-s>cristian.mihailescu2</span><span class="arr">→</span></a>
-      <a class="link" href="https://revolut.me/creestee" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M7 21V3h6a5 5 0 0 1 0 10H7"/><path d="M12.5 13 18 21"/></svg>
-        <span class="name">Revolut</span><span class="handle" data-s>revolut.me/creestee</span><span class="arr">→</span></a>
-      <a class="link" id="mail" href="#linkuri" data-u="creesteem" data-d="gmail.com">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-        <span class="name">Email</span><span class="handle" data-s>scrie-mi</span><span class="arr">→</span></a>
-    </nav>
-  </section>
-
-  <div class="sign" id="sign">
-    <svg viewBox="0 0 600 220" role="img" aria-label="Cristian"><text x="50%" y="66%" text-anchor="middle">Cristian</text></svg>
-    <p class="mono">mersi că ai trecut pe aici</p>
-  </div>
-  <footer class="mono"><span>© <span id="yr"></span> Cristian Mihailescu</span><a href="#">Înapoi sus ↑</a></footer>
-
-<script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const clock = document.getElementById('clock');
-  const fmt = new Intl.DateTimeFormat('ro-RO', { timeZone: 'Europe/Bucharest', hour: '2-digit', minute: '2-digit' });
-  const tick = () => clock.textContent = fmt.format(new Date());
-  tick(); setInterval(tick, 10000);
-
-  // ---- scroll story: video frame follows scroll ----
-  const story = document.getElementById('story'), frame = document.getElementById('frame');
-  const vid = frame.querySelector('video'), bar = document.querySelector('.progress'), hint = document.querySelector('.hint');
-  const beats = [...document.querySelectorAll('.beat')];
-  let ready = false, shown = 0;
-  // iOS ignores preload and only loads a video once it plays: muted autoplay is allowed, so let it
-  // start, freeze it on the first frame, and from then on the scroll drives currentTime.
-  const markReady = () => { ready = true; vid.classList.add('on'); };
-  vid.addEventListener('loadeddata', markReady);
-  vid.addEventListener('canplay', markReady);
-  vid.addEventListener('playing', () => { vid.pause(); markReady(); }, { once: true });
-  // a cached video can fire those events before this script runs — catch up
-  if (vid.readyState >= 2) { vid.pause(); markReady(); }
-  // iOS only lets us seek after the video has "played" once
-  // Low Power Mode blocks autoplay; a tap (touchend/click, not touchstart) still counts as a gesture
-  const unlock = () => { if (!ready) vid.play().catch(() => {}); };
-  addEventListener('touchend', unlock, { passive: true });
-  addEventListener('click', unlock);
-
-  // ---- ASCII "decode": video starts as characters, resolves to real footage ----
-  // fillText with fresh strings every frame cost ~12ms (text shaping), so the 10 glyphs are
-  // rendered once into pixel masks and blitted straight into an ImageData (~1ms).
-  const asc = document.getElementById('ascii'), actx = asc.getContext('2d');
-  const samp = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const ramp = ' .:-=+*#%@', N = ramp.length, BG = [14, 14, 16], GOLD = [214, 178, 115];
-  const lut = bgA => new Uint32Array(256).map((_, al) => { // glyph coverage → ABGR pixel
-    const f = al / 255, c = BG.map((b, i) => b + (GOLD[i] - b) * f | 0);
-    return ((255 * (bgA + (1 - bgA) * f) | 0) << 24) | (c[2] << 16) | (c[1] << 8) | c[0];
-  });
-  const lutSolid = lut(1), lutLens = lut(.7);
-  let cols, rows, cw, ch, AW, AH, PW, PH, D, img, buf, masks;
-  const sizeAscii = () => {
-    AW = frame.clientWidth; AH = frame.clientHeight;
-    D = AW < 820 ? Math.min(2, devicePixelRatio || 1) : 1; // phones: 2x so glyphs stay crisp
-    PW = Math.round(AW * D); PH = Math.round(AH * D); asc.width = PW; asc.height = PH;
-    ch = Math.round((AW < 820 ? 8 : 11) * D); cw = Math.round(ch * .6);
-    cols = Math.floor(PW / cw); rows = Math.floor(PH / ch);
-    samp.canvas.width = cols; samp.canvas.height = rows;
-    img = actx.createImageData(PW, PH); buf = new Uint32Array(img.data.buffer);
-    const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    g.canvas.width = cw * N; g.canvas.height = ch;
-    g.font = `${ch}px "JetBrains Mono", monospace`; g.textBaseline = 'top'; g.fillStyle = '#fff';
-    [...ramp].forEach((c, k) => g.fillText(c, k * cw, 0));
-    const ad = g.getImageData(0, 0, cw * N, ch).data;
-    masks = [...ramp].map((_, k) => {
-      const m = [];
-      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-        const al = ad[(y * cw * N + k * cw + x) * 4 + 3];
-        if (al > 30) m.push(y * PW + x, al);
-      }
-      return m;
-    });
-  };
-  sizeAscii(); addEventListener('resize', sizeAscii); document.fonts.ready.then(sizeAscii);
-  // s = media scale → draw only inside the hover lens
-  const lens = { x: 0, y: 0, r: 0, R: 150, hover: false };
-  function drawAscii(a, s) {
-    const vw = vid.videoWidth, vh = vid.videoHeight, ta = AW / AH;
-    let sx = 0, sy = 0, sw = vw, sh = vh; // object-fit: cover crop
-    if (vw / vh > ta) { sw = vh * ta; sx = (vw - sw) / 2; } else { sh = vw / ta; sy = (vh - sh) / 2; }
-    samp.drawImage(vid, sx, sy, sw, sh, 0, 0, cols, rows);
-    const px = samp.getImageData(0, 0, cols, rows).data;
-    const flick = s ? .04 : .02 + Math.sin(a * Math.PI) * .35; // more glitch mid-transition
-    let x0 = 0, x1 = cols, y0 = 0, y1 = rows, lx, ly, lr, L = lutSolid;
-    if (s) {
-      const fr = frame.getBoundingClientRect();
-      lx = ((lens.x - fr.left - AW / 2) / s + AW / 2) * D; ly = ((lens.y - fr.top - AH / 2) / s + AH / 2) * D; lr = lens.r / s * D;
-      x0 = clamp((lx - lr) / cw | 0, 0, cols); x1 = clamp(Math.ceil((lx + lr) / cw), 0, cols);
-      y0 = clamp((ly - lr) / ch | 0, 0, rows); y1 = clamp(Math.ceil((ly + lr) / ch), 0, rows);
-      L = lutLens; buf.fill(0);
-    } else buf.fill(L[0]);
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      const o = y * ch * PW + x * cw;
-      if (s) {
-        const dx = x * cw + cw / 2 - lx, dy = y * ch + ch / 2 - ly;
-        if (dx * dx + dy * dy > lr * lr) continue;
-        for (let j = 0; j < ch; j++) buf.fill(L[0], o + j * PW, o + j * PW + cw);
-      }
-      const i = (y * cols + x) * 4, b = (px[i] * .299 + px[i + 1] * .587 + px[i + 2] * .114) / 255;
-      const m = masks[Math.random() < flick ? Math.random() * N | 0 : b * (N - 1) | 0];
-      for (let j = 0; j < m.length; j += 2) buf[o + m[j]] = L[m[j + 1]];
-    }
-    actx.putImageData(img, 0, 0);
-    if (s) { actx.strokeStyle = 'rgba(214,178,115,.6)'; actx.beginPath(); actx.arc(lx, ly, lr, 0, 7); actx.stroke(); }
-  }
-  if (fine && !reduce) {
-    addEventListener('pointermove', e => { lens.x = e.clientX; lens.y = e.clientY; lens.hover = !e.target.closest?.('.term, header'); });
-    document.addEventListener('mouseleave', () => lens.hover = false);
-  }
-
-  // ---- end of story: the frame disintegrates into drifting pixel dust (scrubbed, reversible) ----
-  const dust = document.getElementById('dust'), dctx = dust.getContext('2d');
-  const dsamp = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  let parts = [], DC, DR, DS;
-  const sizeDust = () => {
-    dust.width = AW; dust.height = AH;
-    DS = AW < 820 ? 12 : 18; DC = Math.ceil(AW / DS); DR = Math.ceil(AH / DS);
-    dsamp.canvas.width = DC; dsamp.canvas.height = DR;
-    parts = [];
-    for (let y = 0; y < DR; y++) for (let x = 0; x < DC; x++) {
-      const ang = -Math.PI / 2 + (Math.random() - .25) * 1.7, sp = 160 + Math.random() * 420; // drift up and to the right
-      parts.push({ x: x * DS, y: y * DS, d: (x / DC) * .45 + Math.random() * .25, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, s: .3 + Math.random() * .7 });
-    }
-  };
-  sizeDust(); addEventListener('resize', sizeDust);
-  function drawDust(q) {
-    const vw = vid.videoWidth, vh = vid.videoHeight, ta = AW / AH;
-    let sx = 0, sy = 0, sw = vw, sh = vh;
-    if (vw / vh > ta) { sw = vh * ta; sx = (vw - sw) / 2; } else { sh = vw / ta; sy = (vh - sh) / 2; }
-    dsamp.drawImage(vid, sx, sy, sw, sh, 0, 0, DC, DR);
-    const px = dsamp.getImageData(0, 0, DC, DR).data;
-    const fade = clamp(q / .06); // mosaic fades in over the footage, then flies apart left → right
-    dctx.clearRect(0, 0, AW, AH);
-    for (let i = 0; i < parts.length; i++) {
-      const P = parts[i], t = clamp((q - P.d) / .3);
-      if (t >= 1) continue;
-      const e = t * t, sz = DS * (1 - t * P.s) + .5;
-      dctx.globalAlpha = fade * (1 - t);
-      dctx.fillStyle = `rgb(${px[i * 4]},${px[i * 4 + 1]},${px[i * 4 + 2]})`;
-      dctx.fillRect(P.x + P.vx * e, P.y + P.vy * e, sz, sz);
-    }
-    dctx.globalAlpha = 1;
-  }
-
-  // ---- terminal typed by scroll ----
-  const tlines = [...document.querySelectorAll('#term .sl')].map(el => ({ el, full: el.textContent, t: +el.dataset.t, n: -1 }));
-  tlines.forEach(l => l.el.textContent = '');
-  function typeTerm(p) {
-    let last = null, act = 0;
-    tlines.forEach((l, i) => {
-      const n = Math.round(clamp((p - l.t) / .05) * l.full.length);
-      if (n !== l.n) { l.el.textContent = l.full.slice(0, n); l.n = n; }
-      if (n > 0) { last = l; act = i >> 1; }
-    });
-    tlines.forEach((l, i) => { l.el.classList.toggle('cur', l === last); l.el.classList.toggle('act', i >> 1 === act); });
-  }
-
-  // ---- about: a git diff of who I was → who I am, scrubbed by scroll ----
-  const diff = document.getElementById('diff');
-  const dels = [...diff.querySelectorAll('.del')];
-  const adds = [...diff.querySelectorAll('.add')].map(el => {
-    const sp = el.querySelector('span'), full = sp.textContent;
-    sp.textContent = '';
-    return { el, sp, full, n: 0 };
-  });
-  function drawDiff() {
-    const r = diff.getBoundingClientRect();
-    const dp = reduce ? 1 : clamp((innerHeight * .9 - r.top) / (r.height + innerHeight * .25));
-    dels.forEach((d, i) => {
-      const t = clamp(dp * dels.length - i), A = adds[i];
-      d.style.setProperty('--a', clamp(t * 4));
-      d.style.setProperty('--st', clamp((t - .25) / .25));
-      A.el.style.setProperty('--a', t > .5 ? 1 : 0);
-      const n = Math.round(clamp((t - .5) / .45) * A.full.length);
-      if (n !== A.n) { A.sp.textContent = A.full.slice(0, n); A.n = n; }
-      A.el.classList.toggle('typing', n > 0 && n < A.full.length);
-    });
-  }
-
-  // ---- projects: vertical scroll drives the horizontal track (desktop); swipe on mobile ----
-  const projects = document.getElementById('proiecte'), track = document.getElementById('track');
-  const projBar = document.getElementById('projBar'), projN = document.getElementById('projN');
-  const wide = matchMedia('(min-width: 821px)');
-  function drawProjects() {
-    let pp;
-    if (wide.matches) {
-      const r = projects.getBoundingClientRect();
-      pp = clamp(-r.top / (projects.offsetHeight - innerHeight));
-      const max = track.scrollWidth - innerWidth;
-      track.style.setProperty('--tx', -pp * max + 'px');
-    } else pp = clamp(track.scrollLeft / (track.scrollWidth - track.clientWidth || 1));
-    projBar.style.setProperty('--pp', pp);
-    projN.textContent = String(Math.min(4, 1 + Math.round(pp * 3))).padStart(2, '0');
-  }
-
-  function frameLoop() {
-    const total = story.offsetHeight - innerHeight;
-    const p = clamp(-story.getBoundingClientRect().top / total);
-
-    frame.style.setProperty('--p', reduce ? 1 : clamp(p / .15));
-    frame.style.setProperty('--k', p);
-    bar.style.setProperty('--s', p);
-    hint.style.setProperty('--s', p);
-
-    beats.forEach(b => {
-      const f = +b.dataset.from, t = +b.dataset.to, fade = .05;
-      const o = f === 0 ? clamp((t - p) / fade) : Math.min(clamp((p - f) / fade), clamp((t - p) / fade));
-      b.style.setProperty('--o', o);
-    });
-
-    typeTerm(reduce ? 1 : p);
-    const a = reduce || !ready ? 0 : 1 - clamp((p - .03) / .22);
-    const fr = frame.getBoundingClientRect();
-    const q = reduce || !ready ? 0 : clamp((p - .86) / .14);
-    const inLens = lens.hover && ready && a < .5 && !q && lens.y > fr.top && lens.y < fr.bottom;
-    lens.r += ((inLens ? lens.R : 0) - lens.r) * .15;
-    if (a > .01) { asc.style.opacity = a; drawAscii(a); }
-    else if (lens.r > 2) { asc.style.opacity = 1; drawAscii(0, 1.15 - p * .15); }
-    else asc.style.opacity = 0;
-    frame.classList.toggle('dusting', q > 0);
-    frame.style.setProperty('--vo', 1 - clamp(q / .08));
-    if (q > 0 && q < 1) drawDust(q);
-    else if (dust.dataset.dirty !== String(q)) dctx.clearRect(0, 0, AW, AH);
-    dust.dataset.dirty = q;
-
-    if (ready && vid.duration) {
-      // ease toward target time so scrubbing feels smooth
-      shown += (p * (vid.duration - .05) - shown) * .2;
-      if (!vid.seeking && Math.abs(vid.currentTime - shown) > .04) vid.currentTime = shown; // one seek at a time, ≥1 frame apart
-    }
-
-    drawDiff();
-    drawProjects();
-
-    requestAnimationFrame(frameLoop);
-  }
-  frameLoop();
-
-  // ---- smooth scroll with inertia (desktop mouse/trackpad only) ----
-  let smoothTo = y => scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-  if (fine && !reduce) {
-    let target = scrollY, cur = scrollY, driving = false;
-    const max = () => document.documentElement.scrollHeight - innerHeight;
-    addEventListener('wheel', e => {
-      if (e.ctrlKey) return; // pinch-zoom
-      const to = e.target.closest?.('.term-out');
-      if (to && to.scrollHeight > to.clientHeight) return; // let the terminal scroll itself
-      e.preventDefault();
-      if (!driving) cur = target = scrollY;
-      target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 16 : 1), 0, max());
-      driving = true;
-    }, { passive: false });
-    addEventListener('scroll', () => { if (!driving) target = cur = scrollY; }); // keyboard, scrollbar
-    let lastSet = -1;
-    (function smooth() {
-      if (driving && lastSet >= 0 && Math.abs(scrollY - lastSet) > 2) { driving = false; target = cur = scrollY; } // scrollbar/keys/script took over
-      if (driving) {
-        cur += (target - cur) * .1;
-        if (Math.abs(target - cur) < .5) { cur = target; driving = false; }
-        scrollTo(0, cur); lastSet = scrollY;
-      } else lastSet = -1;
-      requestAnimationFrame(smooth);
-    })();
-    smoothTo = y => { cur = scrollY; target = clamp(y, 0, max()); driving = true; };
-  }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    e.preventDefault();
-    const el = document.getElementById(a.getAttribute('href').slice(1));
-    smoothTo(el ? el.getBoundingClientRect().top + scrollY : 0);
-  });
-
-  // ---- email: assembled here so the address isn't sitting in the HTML for spam scrapers ----
-  const mailEl = document.getElementById('mail'), email = mailEl.dataset.u + '@' + mailEl.dataset.d;
-  mailEl.href = 'mailto:' + email;
-  mailEl.querySelector('.handle').textContent = email;
-
-  // ---- interactive terminal ----
-  const term = document.getElementById('term'), tout = document.getElementById('tout'), tin = document.getElementById('tin');
-  const socials = [
-    ['instagram', 'https://instagram.com/creestee_'], ['tiktok', 'https://tiktok.com/@cristiannmih'],
-    ['snapchat', 'https://www.snapchat.com/add/cristianmih'], ['facebook', 'https://www.facebook.com/cristian.mihailescu2'],
-    ['revolut', 'https://revolut.me/creestee'],
-  ];
-  const out = (content, cls = 'o') => {
-    const d = document.createElement('div');
-    d.className = 'ln ul ' + cls;
-    d.append(content); // strings become text nodes — user input is never parsed as HTML
-    tout.append(d);
-  };
-  const link = (label, href) => {
-    const a = document.createElement('a');
-    a.href = href; a.textContent = label;
-    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
-    return a;
-  };
-  const go = id => smoothTo(document.getElementById(id).getBoundingClientRect().top + scrollY);
-  const cmds = {
-    help: () => out('comenzi: whoami, about, skills, proiecte, socials, contact, ls, cat, cd, date, echo, clear'),
-    whoami: () => out('cristian mihailescu'),
-    about: () => out('pasionat de IT — cod, automatizări, AI, car coding și gadgeturi.'),
-    skills: () => out('software · home assistant · ai · car coding · automatizări · web'),
-    socials: () => socials.forEach(([n, u]) => out(link(n + ' ↗', u))),
-    contact: () => { out(link(email + ' ✉', 'mailto:' + email)); out(link('sau pe instagram ↗', socials[0][1])); },
-    ls: () => out('despre/  proiecte/  linkuri/  pasiuni.txt  despre.txt  contact.txt'),
-    proiecte: () => { out('hyto · c-hr key · smart home · creestee.ro'); go('proiecte'); },
-    cat: f => f === 'pasiuni.txt' ? cmds.skills() : f === 'despre.txt' ? cmds.about() : f === 'contact.txt' ? cmds.contact() : out(`cat: ${f || '?'}: fișier inexistent`, 'err'),
-    cd: d => /^despre/.test(d) ? (go('despre'), out('→ despre/')) : /^linkuri/.test(d) ? (go('linkuri'), out('→ linkuri/')) : /^proiecte/.test(d) ? (go('proiecte'), out('→ proiecte/')) : out(`cd: ${d || '~'}: nu există`, 'err'),
-    date: () => out(new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' })),
-    echo: t => out(t),
-    clear: () => { tout.querySelectorAll('.ul').forEach(n => n.remove()); term.classList.add('cleared'); },
-    sudo: () => out('nice try 😏 permisiune refuzată', 'err'),
-    rm: () => out('frumos încercat. sistemul e protejat 🔒', 'err'),
-    exit: () => out('nu scapi așa ușor 🙂'),
-  };
-  cmds.links = cmds.socials; cmds.pasiuni = cmds.skills;
-  const hist = []; let hi = 0;
-  tin.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      const line = tin.value.trim(); tin.value = '';
-      if (!line) return;
-      hist.push(line); hi = hist.length;
-      term.classList.add('used');
-      out(line, 'c');
-      const [c, ...rest] = line.split(/\s+/), f = cmds[c.toLowerCase()];
-      f ? f(rest.join(' ')) : out(`comandă necunoscută: ${c} — scrie help`, 'err');
-      tout.scrollTop = tout.scrollHeight;
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      hi = clamp(hi + (e.key === 'ArrowUp' ? -1 : 1), 0, hist.length);
-      tin.value = hist[hi] || '';
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
-      const m = Object.keys(cmds).filter(k => k.startsWith(tin.value.toLowerCase()));
-      if (m.length === 1) tin.value = m[0] + ' ';
-    }
-  });
-  term.addEventListener('click', e => { if (!e.target.closest('a')) tin.focus({ preventScroll: true }); });
-
-  // ---- key fob: locks = link names get encrypted, unlocks = they decrypt letter by letter ----
-  const fob = document.getElementById('fob'), fobTxt = fob.querySelector('.fob-txt'), list = document.querySelector('.list');
-  const cipher = '01#$%&@*<>/=+?ABCDEF';
-  const rnd = () => cipher[Math.random() * cipher.length | 0];
-  const names = [...list.querySelectorAll('.link')].map(a => {
-    const el = a.querySelector('.name');
-    a.setAttribute('aria-label', el.textContent); // screen readers always get the real name
-    return { el, txt: el.textContent, raf: 0, to: 0 };
-  });
-  const morph = (n, decrypt, delay) => {
-    clearTimeout(n.to); cancelAnimationFrame(n.raf); // a new click overrides any pending animation
-    n.to = setTimeout(() => {
-    let f = 0; const L = n.txt.length;
-    (function run() {
-      const k = f / 2;
-      n.el.textContent = [...n.txt].map((c, i) => (decrypt ? i < k : i < L - k) ? c : rnd()).join('');
-      if (f++ < L * 2) n.raf = requestAnimationFrame(run);
-      else n.el.textContent = decrypt ? n.txt : [...n.txt].map(rnd).join('');
-    })();
-    }, delay);
-  };
-  let locked = true;
-  const setLock = lock => {
-    locked = lock;
-    fob.classList.remove('beep'); void fob.offsetWidth; fob.classList.add('beep');
-    fob.classList.toggle('open', !lock);
-    fobTxt.textContent = lock ? 'blocat' : 'descuiat ✓';
-    fob.setAttribute('aria-label', lock ? 'Descuie linkurile' : 'Blochează linkurile');
-    fob.title = lock ? 'apasă ca să descui' : 'apasă ca să blochezi';
-    list.classList.toggle('locked', lock); list.inert = lock;
-    names.forEach((n, i) => morph(n, !lock, (lock ? 0 : 300) + i * 90));
-  };
-  fob.addEventListener('click', () => setLock(!locked));
-  if (reduce) setLock(false);
-  else {
-    list.classList.add('hidden', 'locked'); list.inert = true;
-    names.forEach(n => n.el.textContent = [...n.txt].map(rnd).join(''));
-    list.querySelectorAll('.link').forEach((l, i) => l.style.setProperty('--ld', i * .07 + 's'));
-    new IntersectionObserver((es, o) => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      o.disconnect();
-      list.classList.remove('hidden');          // encrypted rows slide in…
-      setTimeout(() => setLock(false), 700);    // …then the fob beeps and they decrypt
-    }), { threshold: .3 }).observe(list);
-  }
-  const sign = document.getElementById('sign');
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { sign.classList.add('in'); o.disconnect(); } }), { threshold: .5 }).observe(sign);
-
-  // ---- cards fade up when visible ----
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .25 });
-  document.querySelectorAll('.cell').forEach(c => io.observe(c));
-
-  if (!reduce && fine) {
-    document.querySelectorAll('.cell').forEach(c => c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--x', e.clientX - r.left + 'px');
-      c.style.setProperty('--y', e.clientY - r.top + 'px');
-    }));
-
-    const glyphs = 'abcdefghijklmnopqrstuvwxyz0123456789';
-    document.querySelectorAll('.link').forEach(a => {
-      const el = a.querySelector('[data-s]'), txt = el.textContent;
-      let raf;
-      a.addEventListener('pointerenter', () => {
-        let f = 0; cancelAnimationFrame(raf);
-        (function run() {
-          el.textContent = [...txt].map((c, i) => i < f / 1.5 || '.@/'.includes(c) ? c : glyphs[Math.random() * glyphs.length | 0]).join('');
-          if (f++ < txt.length * 1.5) raf = requestAnimationFrame(run); else el.textContent = txt;
-        })();
-      });
-    });
-  }
-</script>
-</body>
+    </dialog>
+    <dialog id="term" aria-label="Terminal">
+      <div>
+        <button aria-label="Închide">×</button>
+        <div id="tout">
+          <div>~/creestee</div>
+          <div>Scrie help pentru lista de comenzi.</div>
+        </div>
+        <label
+          >$
+          <input
+            id="tin"
+            aria-label="Comandă"
+            autocapitalize="off"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+      </div>
+    </dialog>
+  </body>
 </html>
